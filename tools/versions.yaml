@@ -1,0 +1,37 @@
+# ==============================================================================
+# OpenSUSI TR-1um_MPW_template_2027 — Pinned Tool & Container Versions
+# Aligned 1:1 with OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST (Aggregation Site)
+# ==============================================================================
+schema_version: 1
+
+container:
+  repository: "ghcr.io/opensusi/opensusi-eda"
+  artifact_registry: "asia-northeast1-docker.pkg.dev/opensusi-eda-2026/eda/opensusi-eda"
+  tag: "v0.4.0"
+  digest: "sha256:07dbec15b76fee87e6a638c4c9219cd3857e125e103d8b4643139110e50c8703"
+  platform: "linux/amd64"
+
+eda_tools:
+  iverilog: "12.0"
+  yosys: "0.68"
+  openroad: "v2.0"
+  klayout: "0.30.13"
+  ngspice: "45.2"
+  gemini_api_cli: "v0.5.0"
+  agy_cli: "1.5.21"
+
+pdk:
+  name: "tr1um"
+  canonical_repo: "https://github.com/OpenSUSI/TR-1um.git"
+  repo: "https://github.com/OpenSUSI/TR-1um.git"
+  branch: "dev"
+  commit: "0e8e5ad38b3fc2e5d6fcc19deb3751a461585302"
+  profile: "pdk/profiles/tr1um.yaml"
+
+skills:
+  iverilog: ".agents/skills/iverilog/SKILL.md"
+  yosys: ".agents/skills/yosys/SKILL.md"
+  openroad: ".agents/skills/openroad/SKILL.md"
+  klayout: ".agents/skills/klayout/SKILL.md"
+  pdk_tr1um: ".agents/skills/pdk-tr1um/SKILL.md"
+  shuttle_signoff: ".agents/skills/shuttle-signoff/SKILL.md"
