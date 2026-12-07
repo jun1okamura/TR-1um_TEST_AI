@@ -1,0 +1,1815 @@
+* LVS Reference SPICE for tr_1um_test_ai (Intel 4004 + custom/SRAM128 + tr1um_os_sc_11t)
+
+* Top-level MPW submission wrapper (tr_1um_test_ai)
+.SUBCKT tr_1um_test_ai P1 P10 P11 P12 P13 P14 P15 P2 P3 P4 P5 P6 P7 P9 VDD VSS
+Xframe P1 P10 P11 P12 P13 P14 P15 P2 P3 P4 P5 P6 P7 P9 VDD VSS OSS_FRAME
+.ENDS tr_1um_test_ai
+
+* Full-chip OSS_FRAME padframe + c4004_core (4 bidirectional West D[3:0] pads)
+.SUBCKT OSS_FRAME P1 P10 P11 P12 P13 P14 P15 P2 P3 P4 P5 P6 P7 P9 VDD VSS
+XP1  P1  VDD VDD VSS VSS OSS_ESD_5V_DIO
+XP2  P2  VDD VSS net_sync VSS OSS_ESD_5V_DIO
+XP3  P3  VDD net_d_hiz net_dout_3 VSS OSS_ESD_5V_DIO
+XP4  P4  VDD net_d_hiz net_dout_2 VSS OSS_ESD_5V_DIO
+XP5  P5  VDD net_d_hiz net_dout_1 VSS OSS_ESD_5V_DIO
+XP6  P6  VDD net_d_hiz net_dout_0 VSS OSS_ESD_5V_DIO
+XP7  P7  VDD VDD VSS VSS OSS_ESD_5V_DIO
+XP9  P9  VDD VSS net_d_oe VSS OSS_ESD_5V_DIO
+XP10 P10 VDD VDD VSS VSS OSS_ESD_5V_DIO
+XP11 P11 VDD VSS net_cmram_0 VSS OSS_ESD_5V_DIO
+XP12 P12 VDD VSS net_cmram_1 VSS OSS_ESD_5V_DIO
+XP13 P13 VDD VSS net_cmram_2 VSS OSS_ESD_5V_DIO
+XP14 P14 VDD VSS net_cmram_3 VSS OSS_ESD_5V_DIO
+XP15 P15 VDD VSS net_cmrom VSS OSS_ESD_5V_DIO
+XP16_VDD VDD VSS OSS_ESD_5V_VDD
+XP8_VSS  VDD VSS OSS_ESD_5V_VSS
+Xcore P1 P7 P10 P6 P5 P4 P3 net_dout_0 net_dout_1 net_dout_2 net_dout_3 net_d_oe net_d_hiz net_sync net_cmrom net_cmram_0 net_cmram_1 net_cmram_2 net_cmram_3 VDD VSS c4004_core
+.ENDS OSS_FRAME
+
+* Gate-level + SRAM128 LVS core netlist for c4004_core
+.SUBCKT c4004_core clk rst test d_in[0] d_in[1] d_in[2] d_in[3] d_out[0] d_out[1] d_out[2] d_out[3] d_oe d_hiz sync cm_rom cm_ram[0] cm_ram[1] cm_ram[2] cm_ram[3] VDD VSS
+X_0559_ opa[2] _0028_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0560_ opa[1] _0029_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0561_ opa[0] _0030_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0562_ tmp_lo[0] _0031_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0563_ acc[0] _0032_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0564_ hfn_net_1 _0033_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0565_ sram_do[2] _0034_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0566_ d_in_buf[1] _0035_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0567_ d_in_buf[0] _0036_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0568_ pc[9] _0037_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0569_ opr[3] _0038_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0570_ opr[2] _0039_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0571_ opr[0] _0040_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0572_ phase[0] _0041_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0573_ opa[3] _0042_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0574_ phase[1] _0043_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0575_ sp[0] sp_dec[0] VDD VSS tr1um_os_sc_11t__INV_X1
+X_0576_ pc[4] _0044_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0577_ tmp_lo[3] _0045_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0578_ cy _0046_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0579_ _0016_ _0047_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0580_ sram_do[3] _0048_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0581_ tmp_hi[3] _0049_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0582_ rst_buf rst_n_async VDD VSS tr1um_os_sc_11t__INV_X1
+X_0583_ _0041_ _0043_ _0050_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0584_ phase[1] phase[0] _0051_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0585_ phase[0] phase[1] _0052_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0586_ _0043_ _0041_ _0053_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0587_ _0033_ _0050_ _0052_ _0002_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0588_ _0033_ phase[0] _0001_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0589_ phase[1] _0041_ _0054_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0590_ hfn_net_4 phase[1] _0041_ _0055_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0591_ hfn_net_3 phase[1] _0041_ _0056_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0592_ opr[0] opr[1] _0057_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0593_ fin_cyc _0033_ _0058_ VDD VSS tr1um_os_sc_11t__OR2
+X_0594_ fin_cyc two_word _0059_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0595_ two_word fin_cyc _0060_ VDD VSS tr1um_os_sc_11t__OR2
+X_0596_ _0059_ hfn_net_0 _0061_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0597_ _0061_ _0057_ opr[2] opr[3] _0062_ VDD VSS tr1um_os_sc_11t__OR4
+X_0598_ opa[0] _0062_ _0487_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0599_ opa[0] _0056_ _0062_ _0063_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0600_ hfn_net_4 _0051_ _0059_ _0064_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0601_ tmp_hi[2] d_in_buf[2] _0064_ _0065_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0602_ _0062_ _0056_ _0066_ VDD VSS tr1um_os_sc_11t__OR2
+X_0603_ _0065_ sram_do[2] _0063_ _0495_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0604_ tmp_hi[1] d_in_buf[1] _0064_ _0067_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0605_ _0067_ sram_do[1] _0063_ _0494_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0606_ tmp_hi[0] d_in_buf[0] _0064_ _0068_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0607_ _0068_ sram_do[0] _0063_ _0493_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0608_ _0043_ phase[0] _0069_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0609_ hfn_net_4 _0043_ phase[0] _0070_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0610_ hfn_net_4 _0043_ phase[0] _0071_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0611_ opr[3] _0039_ _0072_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0612_ _0033_ opr[3] _0039_ _0060_ _0073_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0613_ _0073_ opr[1] _0074_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0614_ _0073_ opr[1] _0075_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0615_ _0059_ _0039_ opr[3] hfn_net_0 _0076_ VDD VSS tr1um_os_sc_11t__NAND4
+X_0616_ _0076_ _0075_ _0077_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0617_ _0487_ _0077_ _0070_ _0078_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0618_ _0052_ hfn_net_3 _0079_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0619_ _0060_ _0052_ hfn_net_3 _0080_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0620_ d_in_buf[2] tmp_lo[2] _0080_ _0081_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0621_ sram_do[2] _0081_ _0078_ _0082_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0622_ _0055_ _0082_ _0083_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0623_ opa[1] opa[0] _0084_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0624_ _0084_ opa[3] _0028_ _0085_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0625_ _0084_ opa[3] _0028_ _0086_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0626_ _0059_ opr[2] opr[3] hfn_net_0 _0087_ VDD VSS tr1um_os_sc_11t__NAND4
+X_0627_ _0040_ opr[1] _0088_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0628_ _0088_ _0087_ _0089_ VDD VSS tr1um_os_sc_11t__OR2
+X_0629_ _0050_ hfn_net_3 _0090_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0630_ _0050_ hfn_net_3 _0091_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0631_ _0086_ _0089_ _0092_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0632_ opr[1] _0056_ _0076_ _0093_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0633_ _0092_ _0090_ opr[0] _0093_ _0094_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0634_ cy _0094_ _0095_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0635_ opa[0] opa[1] _0096_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0636_ _0096_ opa[3] _0028_ _0097_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0637_ _0057_ _0071_ _0087_ _0098_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0638_ _0087_ _0071_ _0057_ _0099_ VDD VSS tr1um_os_sc_11t__OR3
+X_0639_ _0042_ opa[2] _0100_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0640_ _0096_ _0042_ opa[2] _0101_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0641_ opa[0] _0029_ _0102_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0642_ opa[2] opa[1] _0030_ _0042_ _0103_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0643_ opa[3] opa[0] _0029_ _0028_ _0104_ VDD VSS tr1um_os_sc_11t__NAND4
+X_0644_ _0101_ _0103_ _0105_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0645_ opa[2] opa[3] _0106_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0646_ _0030_ opa[1] _0107_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0647_ _0073_ _0055_ opr[1] _0108_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0648_ hfn_net_4 _0053_ _0109_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0649_ _0053_ hfn_net_4 _0110_ VDD VSS tr1um_os_sc_11t__OR2
+X_0650_ _0033_ _0109_ _0111_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0651_ _0110_ hfn_net_1 _0112_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0652_ hfn_net_3 _0050_ _0113_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0653_ _0113_ _0053_ pc_cy _0114_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0654_ _0097_ _0091_ _0089_ _0115_ VDD VSS tr1um_os_sc_11t__OR3
+X_0655_ _0087_ _0071_ _0057_ _0116_ VDD VSS tr1um_os_sc_11t__OR3
+X_0656_ _0105_ _0116_ _0115_ _0117_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0657_ opr[1] opr[0] _0056_ _0076_ _0118_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0658_ _0117_ _0118_ cy _0119_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0659_ _0106_ _0030_ opa[1] _0120_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0660_ _0116_ _0120_ _0114_ _0121_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0661_ _0095_ _0112_ _0121_ _0122_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0662_ _0076_ opr[0] opr[1] _0123_ VDD VSS tr1um_os_sc_11t__OR3
+X_0663_ _0122_ _0119_ _0108_ _0124_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0664_ hfn_net_3 _0054_ _0125_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0665_ _0054_ hfn_net_3 _0126_ VDD VSS tr1um_os_sc_11t__OR2
+X_0666_ _0031_ _0032_ _0108_ _0127_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0667_ opa[1] opa[0] opa[3] _0128_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0668_ _0128_ opa[2] _0129_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0669_ _0128_ _0032_ opa[2] _0130_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0670_ _0130_ _0104_ _0131_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0671_ _0101_ _0103_ _0128_ _0132_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0672_ _0132_ acc[0] _0131_ _0133_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0673_ _0127_ _0133_ _0098_ _0134_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0674_ hfn_net_4 _0069_ _0135_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0675_ _0069_ hfn_net_4 _0136_ VDD VSS tr1um_os_sc_11t__OR2
+X_0676_ _0125_ pc[8] _0135_ _0137_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0677_ _0125_ _0134_ _0137_ _0138_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0678_ _0135_ _0044_ _0112_ _0139_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0679_ _0112_ pc[0] _0139_ _0138_ _0140_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0680_ _0086_ _0099_ _0141_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0681_ tmp_lo[0] _0094_ _0142_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0682_ _0056_ _0123_ _0115_ _0143_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0683_ _0143_ tmp_lo[0] _0144_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0684_ _0141_ _0142_ _0144_ _0145_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0685_ _0145_ _0140_ _0146_ VDD VSS tr1um_os_sc_11t__OR2
+X_0686_ _0140_ _0145_ _0147_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0687_ _0147_ _0124_ _0148_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0688_ _0112_ pc[1] _0149_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0689_ tmp_lo[1] acc[1] _0108_ _0150_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0690_ _0129_ _0132_ acc[1] _0151_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0691_ _0150_ _0151_ _0098_ _0152_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0692_ _0037_ _0126_ _0136_ _0153_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0693_ _0152_ _0126_ _0153_ _0154_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0694_ pc[5] _0136_ _0111_ _0155_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0695_ _0154_ _0155_ _0149_ _0156_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0696_ acc[1] acc[2] _0157_ VDD VSS tr1um_os_sc_11t__OR2
+X_0697_ _0157_ acc[3] cy _0158_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0698_ _0097_ _0158_ _0159_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0699_ _0159_ _0098_ _0160_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0700_ _0085_ _0159_ _0098_ _0161_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0701_ _0161_ _0162_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0702_ _0143_ tmp_lo[1] _0162_ _0163_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0703_ tmp_lo[1] _0094_ _0163_ _0164_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0704_ _0156_ _0164_ _0165_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0705_ _0164_ _0156_ _0166_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0706_ _0156_ _0164_ _0167_ VDD VSS tr1um_os_sc_11t__XNOR2
+X_0707_ _0148_ _0167_ _0168_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0708_ _0112_ pc[2] _0169_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0709_ tmp_lo[2] acc[2] _0108_ _0170_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0710_ _0129_ _0132_ acc[2] _0171_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0711_ _0170_ _0171_ _0098_ _0172_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0712_ pc[10] _0172_ _0126_ _0173_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0713_ pc[6] _0136_ _0174_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0714_ _0135_ _0173_ _0111_ _0175_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0715_ _0174_ _0175_ _0169_ _0176_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0716_ _0143_ tmp_lo[2] _0162_ _0177_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0717_ tmp_lo[2] _0094_ _0177_ _0178_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0718_ _0178_ _0176_ _0179_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0719_ _0176_ _0178_ _0180_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0720_ _0146_ _0165_ _0166_ _0181_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0721_ _0180_ _0181_ _0182_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0722_ _0182_ _0168_ _0183_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0723_ _0168_ _0182_ _0184_ VDD VSS tr1um_os_sc_11t__XNOR2
+X_0724_ _0097_ _0086_ _0185_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0725_ _0089_ _0185_ _0186_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0726_ _0184_ _0074_ _0186_ _0187_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0727_ _0074_ _0082_ _0187_ _0188_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0728_ _0186_ d_in_buf[2] _0056_ _0189_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0729_ _0189_ _0188_ _0083_ _0491_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0730_ d_in_buf[1] tmp_lo[1] _0080_ _0190_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0731_ sram_do[1] _0190_ _0078_ _0191_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0732_ _0191_ _0192_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0733_ _0148_ _0146_ _0193_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0734_ _0167_ _0193_ _0194_ VDD VSS tr1um_os_sc_11t__XNOR2
+X_0735_ _0192_ _0075_ _0186_ _0195_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0736_ _0075_ _0194_ _0195_ _0196_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0737_ _0186_ d_in_buf[1] _0056_ _0197_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0738_ _0192_ _0056_ _0197_ _0196_ _0490_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0739_ d_in_buf[0] tmp_lo[0] _0080_ _0198_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0740_ sram_do[0] _0198_ _0078_ _0199_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0741_ _0199_ _0200_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0742_ _0124_ _0147_ _0201_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0743_ _0200_ _0075_ _0186_ _0202_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0744_ _0075_ _0201_ _0202_ _0203_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0745_ _0186_ d_in_buf[0] _0056_ _0204_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0746_ _0200_ _0056_ _0204_ _0203_ _0489_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0747_ pc[6] tmp_hi[2] fin_cyc _0205_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0748_ _0110_ _0205_ hfn_net_1 _0206_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0749_ _0135_ pc[10] _0109_ _0207_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0750_ opr[3] opr[2] _0061_ _0088_ _0208_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0751_ _0208_ opa[0] _0209_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0752_ _0208_ opa[0] _0210_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0753_ _0071_ _0210_ _0211_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0754_ _0209_ _0070_ _0212_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0755_ opa[3] _0071_ _0089_ _0213_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0756_ _0209_ _0055_ _0213_ _0214_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0757_ opr[1] _0040_ _0215_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0758_ two_word hfn_net_0 _0216_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0759_ opr[3] _0039_ _0216_ _0217_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0760_ _0217_ _0215_ _0218_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0761_ _0217_ _0215_ _0219_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0762_ opa[0] _0062_ _0219_ _0220_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0763_ pc[2] tmp_lo[2] _0220_ _0221_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0764_ _0213_ acc[2] _0221_ _0214_ _0222_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0765_ _0071_ _0056_ _0210_ _0223_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0766_ _0223_ _0224_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0767_ _0211_ _0222_ _0079_ _0225_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0768_ _0223_ sram_do[2] _0225_ _0226_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0769_ d_in_buf[2] _0079_ _0136_ _0227_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0770_ _0227_ _0226_ _0228_ VDD VSS tr1um_os_sc_11t__OR2
+X_0771_ _0228_ _0207_ _0206_ _0012_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0772_ phase[1] hfn_net_3 _0079_ d_in_buf[1] _0229_ VDD VSS tr1um_os_sc_11t__OAI22
+X_0773_ pc[1] tmp_lo[1] _0220_ _0230_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0774_ _0213_ acc[1] _0230_ _0214_ _0231_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0775_ _0223_ sram_do[1] _0232_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0776_ _0211_ _0231_ _0232_ _0233_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0777_ _0052_ hfn_net_3 _0233_ _0234_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0778_ pc[5] tmp_hi[1] fin_cyc _0235_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0779_ _0135_ pc[9] _0109_ _0235_ _0236_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0780_ _0229_ _0234_ _0236_ _0237_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0781_ _0237_ hfn_net_0 _0011_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0782_ _0220_ _0031_ _0238_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0783_ pc[0] _0220_ _0238_ _0239_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0784_ _0213_ _0032_ _0239_ _0214_ _0240_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0785_ _0211_ _0240_ _0241_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0786_ sram_do[0] _0224_ _0079_ _0242_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0787_ _0241_ _0242_ _0243_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0788_ _0036_ _0079_ _0136_ _0244_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0789_ pc[8] _0136_ _0243_ _0244_ _0245_ VDD VSS tr1um_os_sc_11t__OAI22
+X_0790_ pc[4] tmp_hi[0] fin_cyc _0246_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0791_ _0110_ _0246_ hfn_net_1 _0247_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0792_ _0245_ _0110_ _0247_ _0010_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0793_ d_in_buf[3] d_in_buf[1] d_in_buf[2] _0248_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0794_ hfn_net_3 _0051_ _0060_ _0249_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0795_ _0249_ _0248_ _0036_ _0250_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0796_ _0250_ _0212_ _0033_ _0251_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0797_ _0251_ _0252_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0798_ _0251_ dcl[1] _0006_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0799_ _0251_ dcl[0] _0005_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0800_ dcl[1] dcl[0] dcl[2] _0252_ _0004_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0801_ tmp_lo[3] tmp_lo[0] tmp_lo[1] tmp_lo[2] _0027_ VDD VSS tr1um_os_sc_11t__NAND4
+X_0802_ acc[3] acc[0] _0253_ VDD VSS tr1um_os_sc_11t__OR2
+X_0803_ _0253_ _0157_ _0254_ VDD VSS tr1um_os_sc_11t__OR2
+X_0804_ cy opa[1] opa[0] _0015_ _0255_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0805_ _0028_ _0254_ _0255_ _0256_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0806_ _0215_ _0039_ _0038_ _0257_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0807_ opa[3] _0256_ _0258_ VDD VSS tr1um_os_sc_11t__XNOR2
+X_0808_ _0216_ _0257_ _0258_ _0259_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0809_ _0217_ isz_nz opr[0] opr[1] _0260_ VDD VSS tr1um_os_sc_11t__AND4_X1
+X_0810_ _0259_ _0260_ _0070_ _0261_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0811_ opr[1] opr[0] _0071_ _0262_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0812_ _0218_ _0090_ _0217_ _0262_ _0263_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0813_ _0263_ _0261_ _0264_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0814_ sram_do[2] tmp_hi[2] _0264_ _0265_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0815_ _0135_ _0265_ hfn_net_1 _0266_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0816_ _0184_ _0135_ _0266_ _0500_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0817_ _0263_ _0261_ sram_do[1] _0267_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0818_ _0264_ tmp_hi[1] _0135_ _0268_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0819_ _0136_ _0194_ hfn_net_1 _0269_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0820_ _0268_ _0267_ _0269_ _0499_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0821_ _0125_ pc[11] _0270_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0822_ tmp_lo[3] acc[3] _0108_ _0271_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0823_ _0098_ _0271_ _0272_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0824_ _0129_ _0132_ acc[3] _0273_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0825_ _0104_ _0098_ _0274_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0826_ _0273_ _0274_ _0126_ _0275_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0827_ _0272_ _0275_ _0270_ _0276_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0828_ pc[7] _0276_ _0136_ _0277_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0829_ pc[3] _0277_ _0111_ _0278_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0830_ tmp_lo[3] _0092_ _0279_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0831_ _0089_ _0097_ tmp_lo[3] _0280_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0832_ _0280_ _0090_ _0281_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0833_ opr[1] _0056_ _0076_ _0282_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0834_ opr[0] tmp_lo[3] _0283_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0835_ _0283_ _0282_ _0141_ _0284_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0836_ _0279_ _0281_ _0284_ _0285_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0837_ _0285_ _0278_ _0286_ VDD VSS tr1um_os_sc_11t__OR2
+X_0838_ _0286_ _0287_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0839_ _0285_ _0278_ _0288_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0840_ _0288_ _0286_ _0289_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0841_ _0181_ _0180_ _0179_ _0290_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0842_ _0289_ _0290_ _0291_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0843_ _0287_ _0290_ _0288_ _0292_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0844_ _0291_ _0183_ _0292_ _0293_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0845_ _0293_ add_sum[4] VDD VSS tr1um_os_sc_11t__INV_X1
+X_0846_ _0293_ pc[4] _0294_ VDD VSS tr1um_os_sc_11t__OR2
+X_0847_ sram_do[0] tmp_hi[0] _0264_ _0295_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0848_ _0201_ _0135_ _0296_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0849_ _0295_ _0136_ _0033_ _0297_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0850_ _0293_ pc[4] hfn_net_1 _0298_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0851_ _0297_ _0296_ _0294_ _0298_ _0498_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0852_ opa[3] opa[2] _0299_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0853_ _0071_ _0076_ _0088_ _0300_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0854_ _0088_ _0076_ _0071_ _0301_ VDD VSS tr1um_os_sc_11t__OR3
+X_0855_ _0057_ _0076_ _0302_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0856_ _0056_ _0057_ _0076_ _0303_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0857_ _0302_ _0055_ _0304_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0858_ _0303_ tmp_lo[2] _0305_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0859_ _0304_ d_in_buf[2] _0300_ _0306_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0860_ opr[1] _0071_ _0087_ _0307_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0861_ _0300_ _0034_ _0306_ _0305_ _0308_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0862_ opa[1] opa[0] _0116_ _0299_ _0309_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0863_ _0309_ _0310_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0864_ _0307_ _0308_ _0310_ _0311_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0865_ _0098_ _0084_ opa[3] opa[2] _0312_ VDD VSS tr1um_os_sc_11t__NAND4
+X_0866_ _0307_ _0028_ _0311_ _0313_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0867_ acc[1] acc[2] _0253_ _0314_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0868_ acc[0] _0157_ _0315_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0869_ acc[3] acc[0] _0157_ _0316_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0870_ _0315_ _0309_ acc[3] _0317_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0871_ _0310_ _0314_ _0316_ _0318_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0872_ _0313_ _0317_ _0318_ _0319_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0873_ _0099_ _0100_ _0107_ _0320_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0874_ _0100_ _0107_ _0116_ _0321_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0875_ _0028_ opa[3] _0099_ _0102_ _0322_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0876_ _0320_ acc[3] _0322_ _0323_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0877_ _0100_ _0102_ _0116_ _0324_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0878_ _0324_ _0325_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0879_ _0319_ _0320_ _0323_ _0326_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0880_ _0089_ _0091_ _0185_ _0327_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0881_ _0093_ _0327_ _0328_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0882_ _0185_ _0132_ _0120_ _0329_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0883_ _0099_ _0329_ _0328_ _0330_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0884_ acc[1] _0325_ _0326_ _0331_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0885_ _0331_ _0184_ _0330_ _0332_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0886_ _0332_ acc_d[2] VDD VSS tr1um_os_sc_11t__INV_X1
+X_0887_ tmp_lo[1] _0304_ _0301_ _0333_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0888_ _0304_ _0035_ _0333_ _0334_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0889_ _0300_ sram_do[1] _0334_ _0335_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0890_ _0307_ opa[1] _0309_ _0336_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0891_ _0307_ _0335_ _0336_ _0337_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0892_ _0316_ _0309_ _0321_ _0338_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0893_ _0338_ _0337_ _0339_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0894_ _0321_ acc[2] _0324_ _0340_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0895_ _0324_ _0032_ _0340_ _0339_ _0341_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0896_ _0341_ _0194_ _0330_ acc_d[1] VDD VSS tr1um_os_sc_11t__MUX2
+X_0897_ _0303_ _0031_ _0300_ _0342_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0898_ d_in_buf[0] _0303_ _0342_ _0343_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0899_ _0300_ sram_do[0] _0307_ _0344_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0900_ _0344_ _0343_ _0345_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0901_ _0307_ _0030_ _0309_ _0346_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0902_ acc[2] _0253_ _0309_ _0347_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0903_ _0315_ _0347_ _0348_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0904_ _0346_ _0345_ _0348_ _0349_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0905_ _0320_ acc[1] _0322_ _0350_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0906_ _0320_ _0349_ _0350_ _0351_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0907_ cy _0325_ _0351_ _0352_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0908_ _0330_ _0201_ _0353_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0909_ _0330_ _0352_ _0353_ acc_d[0] VDD VSS tr1um_os_sc_11t__OAI21
+X_0910_ opa[2] sram_do[2] _0263_ _0354_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0911_ _0354_ _0126_ _0355_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0912_ _0126_ _0184_ _0355_ pc_hi_d[2] VDD VSS tr1um_os_sc_11t__OAI21
+X_0913_ opa[1] sram_do[1] _0263_ _0356_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0914_ _0194_ _0356_ _0126_ pc_hi_d[1] VDD VSS tr1um_os_sc_11t__MUX2
+X_0915_ opa[0] sram_do[0] _0263_ _0357_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0916_ _0201_ _0357_ _0126_ pc_hi_d[0] VDD VSS tr1um_os_sc_11t__MUX2
+X_0917_ _0016_ _0109_ _0358_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0918_ _0110_ _0047_ _0359_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0919_ _0034_ _0264_ _0358_ _0360_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0920_ _0264_ tmp_lo[2] _0360_ _0361_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0921_ pc[1] pc[2] _0362_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0922_ pc[3] pc[4] pc[0] _0363_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0923_ _0047_ _0362_ _0363_ _0364_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0924_ _0364_ _0361_ _0365_ VDD VSS tr1um_os_sc_11t__OR2
+X_0925_ _0359_ _0184_ _0365_ pc_lo_d[2] VDD VSS tr1um_os_sc_11t__AOI21
+X_0926_ _0194_ _0358_ _0366_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0927_ _0358_ _0267_ _0367_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0928_ _0264_ tmp_lo[1] _0367_ _0368_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0929_ _0364_ _0366_ _0368_ pc_lo_d[1] VDD VSS tr1um_os_sc_11t__NOR3
+X_0930_ sram_do[0] tmp_lo[0] _0264_ _0369_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0931_ _0359_ _0369_ _0370_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0932_ _0201_ _0358_ _0371_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0933_ _0364_ _0370_ _0371_ pc_lo_d[0] VDD VSS tr1um_os_sc_11t__NOR3
+X_0934_ opr[3] opr[2] _0088_ _0216_ _0372_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0935_ fin_cyc hfn_net_0 _0372_ _0373_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0936_ _0373_ _0374_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0937_ _0087_ opr[0] opr[1] _0375_ VDD VSS tr1um_os_sc_11t__OR3
+X_0938_ _0375_ _0219_ _0376_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0939_ _0376_ _0373_ _0377_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0940_ _0487_ _0053_ _0051_ hfn_net_4 _0378_ VDD VSS tr1um_os_sc_11t__NAND4
+X_0941_ _0378_ _0377_ opa[3] _0379_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0942_ sp[0] sp[1] _0380_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0943_ _0218_ _0375_ _0380_ _0381_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0944_ _0218_ sp[1] _0381_ _0382_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0945_ _0374_ _0382_ hfn_net_1 _0383_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0946_ hfn_net_1 pc[3] _0379_ _0383_ _0384_ VDD VSS tr1um_os_sc_11t__OAI22
+X_0947_ _0384_ sram_addr[3] VDD VSS tr1um_os_sc_11t__INV_X1
+X_0948_ _0033_ _0056_ _0014_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0949_ _0052_ _0135_ _0213_ _0223_ _0385_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0950_ _0385_ _0091_ _0047_ _0017_ VDD VSS tr1um_os_sc_11t__NAND3
+X_0951_ hfn_net_2 pc[2] _0386_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0952_ _0219_ sp[0] _0377_ _0387_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0953_ _0378_ _0375_ opa[2] _0388_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0954_ sp[0] _0219_ _0387_ _0388_ _0389_ VDD VSS tr1um_os_sc_11t__OAI22
+X_0955_ _0374_ opa[2] _0033_ _0390_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0956_ _0390_ _0389_ _0386_ sram_addr[2] VDD VSS tr1um_os_sc_11t__AOI21
+X_0957_ pc[11] pc[7] _0055_ _0391_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0958_ _0391_ _0071_ _0392_ VDD VSS tr1um_os_sc_11t__NAND2
+X_0959_ _0070_ pc[3] _0219_ _0393_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0960_ _0045_ _0303_ _0219_ _0394_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0961_ _0303_ acc[3] _0394_ _0395_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0962_ _0393_ _0392_ _0395_ _0396_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0963_ _0045_ _0049_ _0070_ _0397_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0964_ _0373_ _0397_ _0398_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0965_ _0396_ _0373_ _0398_ _0399_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0966_ _0033_ _0399_ sram_din[3] VDD VSS tr1um_os_sc_11t__NOR2
+X_0967_ hfn_net_2 _0044_ _0377_ sram_addr[4] VDD VSS tr1um_os_sc_11t__OAI21
+X_0968_ _0058_ _0218_ _0303_ _0372_ _0400_ VDD VSS tr1um_os_sc_11t__NOR4
+X_0969_ _0075_ _0091_ _0400_ sram_wr VDD VSS tr1um_os_sc_11t__OAI21
+X_0970_ _0362_ _0363_ _0033_ _0018_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0971_ _0033_ _0090_ _0113_ _0003_ VDD VSS tr1um_os_sc_11t__NOR3
+X_0972_ _0218_ _0380_ _0497_ VDD VSS tr1um_os_sc_11t__XNOR2
+X_0973_ tmp_hi[3] d_in_buf[3] _0064_ _0401_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0974_ _0401_ sram_do[3] _0063_ _0496_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0975_ d_in_buf[3] tmp_lo[3] _0080_ _0402_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0976_ sram_do[3] _0402_ _0078_ _0403_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0977_ _0403_ _0404_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_0978_ _0183_ _0291_ _0405_ VDD VSS tr1um_os_sc_11t__XOR2
+X_0979_ _0404_ _0075_ _0186_ _0406_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0980_ _0075_ _0405_ _0406_ _0407_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0981_ _0186_ d_in_buf[3] _0056_ _0408_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0982_ _0404_ _0056_ _0408_ _0407_ _0492_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0983_ _0014_ _0074_ opr[0] _0019_ VDD VSS tr1um_os_sc_11t__AND3_X1
+X_0984_ _0033_ _0091_ _0020_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0985_ _0088_ _0072_ _0030_ _0208_ _0409_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0986_ _0409_ _0257_ two_word _0488_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0987_ _0061_ _0079_ _0021_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0988_ _0058_ _0091_ _0022_ VDD VSS tr1um_os_sc_11t__NOR2
+X_0989_ phase[1] hfn_net_4 _0079_ d_in_buf[3] _0410_ VDD VSS tr1um_os_sc_11t__OAI22
+X_0990_ pc[3] tmp_lo[3] _0220_ _0411_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0991_ _0213_ acc[3] _0411_ _0214_ _0412_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0992_ _0048_ _0224_ _0412_ _0211_ _0413_ VDD VSS tr1um_os_sc_11t__OAI22
+X_0993_ _0052_ hfn_net_4 _0413_ _0414_ VDD VSS tr1um_os_sc_11t__AOI21
+X_0994_ pc[7] tmp_hi[3] fin_cyc _0415_ VDD VSS tr1um_os_sc_11t__MUX2
+X_0995_ _0135_ pc[11] _0109_ _0415_ _0416_ VDD VSS tr1um_os_sc_11t__AOI22
+X_0996_ _0410_ _0414_ _0416_ _0417_ VDD VSS tr1um_os_sc_11t__OAI21
+X_0997_ _0417_ hfn_net_1 _0013_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0998_ _0249_ hfn_net_0 _0023_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_0999_ _0020_ _0376_ _0024_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_1000_ _0250_ _0136_ _0033_ _0008_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1001_ _0251_ dcl[2] _0007_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_1002_ _0385_ _0091_ hfn_net_1 _0418_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1003_ _0418_ _0018_ _0009_ VDD VSS tr1um_os_sc_11t__AND2_X1
+X_1004_ _0378_ _0377_ opa[1] _0419_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1005_ _0091_ _0377_ _0419_ _0420_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1006_ pc[1] _0420_ hfn_net_2 sram_addr[1] VDD VSS tr1um_os_sc_11t__MUX2
+X_1007_ _0099_ _0102_ _0299_ _0026_ VDD VSS tr1um_os_sc_11t__NOR3
+X_1008_ phase[1] hfn_net_3 _0058_ _0025_ VDD VSS tr1um_os_sc_11t__NOR3
+X_1009_ _0048_ _0049_ _0264_ _0421_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1010_ _0136_ _0405_ hfn_net_1 _0422_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1011_ _0421_ _0136_ _0422_ _0501_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1012_ pc[8] pc[4] _0055_ _0423_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1013_ _0070_ _0423_ _0424_ VDD VSS tr1um_os_sc_11t__NOR2
+X_1014_ pc[0] _0071_ _0218_ _0425_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1015_ _0031_ _0032_ _0303_ _0426_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1016_ _0424_ _0425_ _0426_ _0218_ _0427_ VDD VSS tr1um_os_sc_11t__OAI22
+X_1017_ tmp_lo[0] tmp_hi[0] _0070_ _0428_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1018_ _0427_ _0428_ _0374_ _0429_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1019_ _0429_ hfn_net_2 sram_din[0] VDD VSS tr1um_os_sc_11t__AND2_X1
+X_1020_ _0106_ _0098_ _0096_ _0046_ _0430_ VDD VSS tr1um_os_sc_11t__NAND4
+X_1021_ _0107_ _0099_ _0042_ opa[2] _0431_ VDD VSS tr1um_os_sc_11t__OR4
+X_1022_ _0320_ acc[0] acc[3] _0322_ _0432_ VDD VSS tr1um_os_sc_11t__AOI22
+X_1023_ _0432_ _0431_ _0430_ _0293_ cy_d VDD VSS tr1um_os_sc_11t__NAND4
+X_1024_ _0105_ _0086_ _0433_ VDD VSS tr1um_os_sc_11t__NAND2
+X_1025_ _0106_ _0433_ _0098_ _0434_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1026_ _0434_ _0431_ _0328_ _0435_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1027_ _0320_ _0322_ _0435_ _0436_ VDD VSS tr1um_os_sc_11t__NOR3
+X_1028_ _0160_ _0293_ _0436_ cy_en VDD VSS tr1um_os_sc_11t__OAI21
+X_1029_ _0303_ _0045_ _0300_ _0437_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1030_ d_in_buf[3] _0303_ _0437_ _0438_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1031_ _0300_ sram_do[3] _0307_ _0439_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1032_ _0307_ _0042_ _0439_ _0438_ _0440_ VDD VSS tr1um_os_sc_11t__AOI22
+X_1033_ _0440_ _0312_ _0318_ _0441_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1034_ _0321_ cy _0324_ _0442_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1035_ _0320_ _0441_ _0442_ _0443_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1036_ acc[2] _0325_ _0443_ _0444_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1037_ _0405_ _0330_ _0445_ VDD VSS tr1um_os_sc_11t__NAND2
+X_1038_ _0330_ _0444_ _0445_ acc_d[3] VDD VSS tr1um_os_sc_11t__OAI21
+X_1039_ _0185_ _0055_ opa[3] _0446_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1040_ _0089_ _0446_ _0301_ _0447_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1041_ _0447_ _0309_ _0307_ _0303_ _0448_ VDD VSS tr1um_os_sc_11t__OR4
+X_1042_ _0448_ _0330_ _0324_ _0321_ acc_en VDD VSS tr1um_os_sc_11t__OR4
+X_1043_ _0375_ _0373_ _0219_ _0449_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1044_ _0062_ _0071_ _0030_ _0450_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1045_ _0450_ _0212_ _0066_ hfn_net_0 _0451_ VDD VSS tr1um_os_sc_11t__NAND4
+X_1046_ pc[0] _0033_ _0449_ _0014_ _0452_ VDD VSS tr1um_os_sc_11t__AOI22
+X_1047_ _0449_ _0451_ _0452_ sram_addr[0] VDD VSS tr1um_os_sc_11t__OAI21
+X_1048_ opa[3] sram_do[3] _0263_ _0453_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1049_ _0405_ _0453_ _0126_ pc_hi_d[3] VDD VSS tr1um_os_sc_11t__MUX2
+X_1050_ _0358_ _0405_ _0454_ VDD VSS tr1um_os_sc_11t__NOR2
+X_1051_ _0048_ _0264_ _0358_ _0455_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1052_ _0264_ tmp_lo[3] _0455_ _0456_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1053_ _0364_ _0454_ _0456_ pc_lo_d[3] VDD VSS tr1um_os_sc_11t__NOR3
+X_1054_ pc[10] pc[6] _0055_ _0457_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1055_ _0303_ acc[2] _0458_ VDD VSS tr1um_os_sc_11t__NAND2
+X_1056_ _0070_ pc[2] _0219_ _0459_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1057_ _0457_ _0071_ _0460_ VDD VSS tr1um_os_sc_11t__NAND2
+X_1058_ _0304_ tmp_lo[2] _0218_ _0461_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1059_ _0460_ _0459_ _0458_ _0461_ _0462_ VDD VSS tr1um_os_sc_11t__AOI22
+X_1060_ tmp_lo[2] tmp_hi[2] _0070_ _0463_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1061_ _0462_ _0463_ _0374_ _0464_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1062_ _0464_ hfn_net_2 sram_din[2] VDD VSS tr1um_os_sc_11t__AND2_X1
+X_1063_ pc[9] pc[5] _0055_ _0465_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1064_ _0303_ acc[1] _0466_ VDD VSS tr1um_os_sc_11t__NAND2
+X_1065_ _0070_ pc[1] _0219_ _0467_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1066_ _0465_ _0071_ _0468_ VDD VSS tr1um_os_sc_11t__NAND2
+X_1067_ _0304_ tmp_lo[1] _0218_ _0469_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1068_ _0468_ _0467_ _0466_ _0469_ _0470_ VDD VSS tr1um_os_sc_11t__AOI22
+X_1069_ tmp_lo[1] tmp_hi[1] _0070_ _0471_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1070_ _0470_ _0471_ _0374_ _0472_ VDD VSS tr1um_os_sc_11t__MUX2
+X_1071_ _0472_ hfn_net_2 sram_din[1] VDD VSS tr1um_os_sc_11t__AND2_X1
+X_1072_ _0091_ _0375_ _0263_ _0473_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1073_ _0473_ _0474_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_1074_ fin_cyc _0126_ _0474_ pc_hi_en VDD VSS tr1um_os_sc_11t__OAI21
+X_1075_ _0030_ _0062_ _0375_ _0475_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1076_ _0475_ _0476_ VDD VSS tr1um_os_sc_11t__INV_X1
+X_1077_ fin_cyc _0136_ _0476_ _0056_ _0477_ VDD VSS tr1um_os_sc_11t__OAI22
+X_1078_ _0477_ _0264_ _0016_ pc_mid_en VDD VSS tr1um_os_sc_11t__OR3
+X_1079_ fin_cyc _0110_ _0476_ _0071_ _0478_ VDD VSS tr1um_os_sc_11t__OAI22
+X_1080_ _0478_ _0264_ _0016_ pc_lo_en VDD VSS tr1um_os_sc_11t__OR3
+X_1081_ _0073_ _0057_ _0479_ VDD VSS tr1um_os_sc_11t__OR2
+X_1082_ _0479_ _0077_ _0070_ _0480_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1083_ _0075_ _0091_ _0480_ _0481_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1084_ rst_n _0033_ _0481_ _0482_ VDD VSS tr1um_os_sc_11t__AOI21
+X_1085_ _0373_ _0210_ _0062_ _0483_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1086_ _0302_ _0483_ _0051_ _0484_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1087_ _0484_ _0377_ _0485_ VDD VSS tr1um_os_sc_11t__NAND2
+X_1088_ _0485_ _0053_ hfn_net_4 _0486_ VDD VSS tr1um_os_sc_11t__NAND3
+X_1089_ _0486_ _0482_ clk_buf sram_ce VDD VSS tr1um_os_sc_11t__AOI21
+X_1090_ _0362_ _0363_ _0033_ _0000_ VDD VSS tr1um_os_sc_11t__OAI21
+X_1091_ tmp_lo[0] _0489_ clk_cts_r5 rst_n_g1 hfn_net_0 tmp_lo[0] _0558_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1092_ tmp_lo[1] _0490_ clk_cts_r4 rst_n_g0 hfn_net_0 tmp_lo[1] _0557_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1093_ tmp_lo[2] _0491_ clk_cts_r5 rst_n_g1 hfn_net_0 tmp_lo[2] _0556_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1094_ tmp_lo[3] _0492_ clk_cts_r4 rst_n_g0 hfn_net_0 tmp_lo[3] _0555_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1095_ phase[0] _0001_ clk_cts_r10 rst_n_g2 _0018_ phase[0] _0554_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1096_ phase[1] _0002_ clk_cts_r9 rst_n_g1 _0018_ phase[1] _0553_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1097_ hfn_net_3 _0003_ clk_cts_r9 rst_n_g1 _0018_ phase[2] _0552_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1098_ cy cy_d clk_cts_r0 rst_n_g0 cy_en cy _0551_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1099_ d_out[0] _0010_ clk_cts_r8 rst_n_g1 _0017_ d_out[0] _0550_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1100_ d_out[1] _0011_ clk_cts_r7 rst_n_g1 _0017_ d_out[1] _0549_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1101_ d_out[2] _0012_ clk_cts_r9 rst_n_g1 _0017_ d_out[2] _0548_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1102_ d_out[3] _0013_ clk_cts_r11 rst_n_g2 _0017_ d_out[3] _0547_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1103_ acc[0] acc_d[0] clk_cts_r0 rst_n_g0 acc_en acc[0] _0533_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1104_ acc[1] acc_d[1] clk_cts_r1 rst_n_g0 acc_en acc[1] _0531_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1105_ acc[2] acc_d[2] clk_cts_r1 rst_n_g0 acc_en acc[2] _0529_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1106_ acc[3] acc_d[3] clk_cts_r0 rst_n_g0 acc_en acc[3] _0546_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1107_ sp[0] sp_dec[0] clk_cts_r12 rst_n_g2 _0024_ sp[0] _0545_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1108_ sp[1] _0497_ clk_cts_r12 rst_n_g2 _0024_ sp[1] _0544_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1109_ opr[0] d_in_buf[0] clk_cts_r3 rst_n_g0 _0023_ opr[0] _0543_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1110_ opr[1] d_in_buf[1] clk_cts_r3 rst_n_g0 _0023_ opr[1] _0542_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1111_ opr[2] d_in_buf[2] clk_cts_r5 rst_n_g0 _0023_ opr[2] _0541_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1112_ opr[3] d_in_buf[3] clk_cts_r4 rst_n_g0 _0023_ opr[3] _0540_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1113_ two_word _0488_ clk_cts_r7 rst_n_g1 _0022_ two_word _0539_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1114_ opa[0] d_in_buf[0] clk_cts_r1 rst_n_g0 _0021_ opa[0] _0538_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1115_ opa[1] d_in_buf[1] clk_cts_r2 rst_n_g0 _0021_ opa[1] _0537_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1116_ opa[2] d_in_buf[2] clk_cts_r4 rst_n_g0 _0021_ opa[2] _0536_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1117_ opa[3] d_in_buf[3] clk_cts_r3 rst_n_g0 _0021_ opa[3] _0535_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1118_ dcl[0] acc[0] clk_cts_r1 rst_n_g0 _0026_ dcl[0] _0534_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1119_ dcl[1] acc[1] clk_cts_r0 rst_n_g0 _0026_ dcl[1] _0532_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1120_ dcl[2] acc[2] clk_cts_r0 rst_n_g0 _0026_ dcl[2] _0530_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1121_ fin_cyc _0487_ clk_cts_r10 rst_n_g2 _0020_ fin_cyc _0528_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1122_ isz_nz _0027_ clk_cts_r5 rst_n_g1 _0019_ isz_nz _0527_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1123_ tmp_hi[0] _0493_ clk_cts_r12 rst_n_g2 hfn_net_2 tmp_hi[0] _0526_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1124_ tmp_hi[1] _0494_ clk_cts_r11 rst_n_g2 hfn_net_2 tmp_hi[1] _0525_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1125_ tmp_hi[2] _0495_ clk_cts_r12 rst_n_g2 hfn_net_2 tmp_hi[2] _0524_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1126_ tmp_hi[3] _0496_ clk_cts_r12 rst_n_g2 hfn_net_2 tmp_hi[3] _0523_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1127_ pc_cy add_sum[4] clk_cts_r8 rst_n_g1 _0025_ pc_cy _0522_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1128_ pc[0] pc_lo_d[0] clk_cts_r12 rst_n_g2 pc_lo_en pc[0] _0521_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1129_ pc[1] pc_lo_d[1] clk_cts_r11 rst_n_g2 pc_lo_en pc[1] _0520_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1130_ pc[2] pc_lo_d[2] clk_cts_r12 rst_n_g2 pc_lo_en pc[2] _0519_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1131_ pc[3] pc_lo_d[3] clk_cts_r11 rst_n_g2 pc_lo_en pc[3] _0518_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1132_ pc[4] _0498_ clk_cts_r10 rst_n_g2 pc_mid_en pc[4] _0517_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1133_ pc[5] _0499_ clk_cts_r8 rst_n_g1 pc_mid_en pc[5] _0516_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1134_ pc[6] _0500_ clk_cts_r9 rst_n_g1 pc_mid_en pc[6] _0515_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1135_ pc[7] _0501_ clk_cts_r9 rst_n_g1 pc_mid_en pc[7] _0514_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1136_ pc[8] pc_hi_d[0] clk_cts_r7 rst_n_g1 pc_hi_en pc[8] _0513_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1137_ pc[9] pc_hi_d[1] clk_cts_r7 rst_n_g1 pc_hi_en pc[9] _0512_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1138_ pc[10] pc_hi_d[2] clk_cts_r6 rst_n_g1 pc_hi_en pc[10] _0511_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1139_ pc[11] pc_hi_d[3] clk_cts_r6 rst_n_g1 pc_hi_en pc[11] _0510_ VDD VSS tr1um_os_sc_11t__MUXDFFRB
+X_1140_ clk_cts_r11 _0000_ rst_n_g2 clr_done _0016_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1141_ clk_cts_r0 test_buf rst_n_g0 test_sync _0015_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1142_ clk_cts_r8 _0009_ rst_n_g1 d_oe d_hiz VDD VSS tr1um_os_sc_11t__DFFRB
+X_1143_ clk_cts_r12 _0014_ rst_n_g2 sync _0506_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1144_ clk_cts_r12 _0008_ rst_n_g2 cm_rom _0507_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1145_ clk_cts_r1 _0004_ rst_n_g0 cm_ram[0] _0509_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1146_ clk_cts_r5 _0005_ rst_n_g1 cm_ram[1] _0503_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1147_ clk_cts_r6 _0006_ rst_n_g1 cm_ram[2] _0502_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1148_ clk_cts_r12 _0007_ rst_n_g2 cm_ram[3] _0508_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1149_ clk_cts_r0 rst_n_async rst_n_async rst_sync1_n _0505_ VDD VSS tr1um_os_sc_11t__DFFRB
+X_1150_ clk_cts_r0 rst_sync1_n rst_n_async rst_n _0504_ VDD VSS tr1um_os_sc_11t__DFFRB
+Xu_bufth_clk clk clk_buf VDD VSS tr1um_os_sc_11t__BUFTH
+Xu_bufth_din0 d_in[0] d_in_buf[0] VDD VSS tr1um_os_sc_11t__BUFTH
+Xu_bufth_din1 d_in[1] d_in_buf[1] VDD VSS tr1um_os_sc_11t__BUFTH
+Xu_bufth_din2 d_in[2] d_in_buf[2] VDD VSS tr1um_os_sc_11t__BUFTH
+Xu_bufth_din3 d_in[3] d_in_buf[3] VDD VSS tr1um_os_sc_11t__BUFTH
+Xu_bufth_rst rst rst_buf VDD VSS tr1um_os_sc_11t__BUFTH
+Xu_bufth_test test test_buf VDD VSS tr1um_os_sc_11t__BUFTH
+Xu_cts_root clk_buf clk_cts_trunk VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r0 clk_cts_trunk clk_cts_r0 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r1 clk_cts_trunk clk_cts_r1 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r2 clk_cts_trunk clk_cts_r2 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r3 clk_cts_trunk clk_cts_r3 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r4 clk_cts_trunk clk_cts_r4 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r5 clk_cts_trunk clk_cts_r5 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r6 clk_cts_trunk clk_cts_r6 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r7 clk_cts_trunk clk_cts_r7 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r8 clk_cts_trunk clk_cts_r8 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r9 clk_cts_trunk clk_cts_r9 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r10 clk_cts_trunk clk_cts_r10 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r11 clk_cts_trunk clk_cts_r11 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_cts_r12 clk_cts_trunk clk_cts_r12 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_rst_g0 rst_n rst_n_g0 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_rst_g1 rst_n rst_n_g1 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_rst_g2 rst_n rst_n_g2 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_hfn_0 clr_done hfn_net_0 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_hfn_1 clr_done hfn_net_1 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_hfn_2 clr_done hfn_net_2 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_hfn_3 phase[2] hfn_net_3 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_hfn_4 phase[2] hfn_net_4 VDD VSS tr1um_os_sc_11t__BUF_X2
+Xu_sram128 sram_ce sram_din[0] sram_din[1] sram_din[2] sram_din[3] VSS VDD sram_addr[1] sram_addr[4] sram_addr[0] sram_addr[2] sram_addr[3] sram_wr sram_do[0] sram_do[1] sram_do[2] sram_do[3] SRAM128
+XFILL_R0_0 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R0_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R10_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_36 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_37 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_38 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_39 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_40 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R10_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_0 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R11_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R12_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R12_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_0 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_36 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_37 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_38 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_39 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_40 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_41 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R1_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R2_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_36 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_37 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_38 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_39 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_40 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_41 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_42 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_43 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_44 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_45 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_46 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_47 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_48 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_49 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_50 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_51 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R2_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_0 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_36 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_37 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_38 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R3_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R4_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R4_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R5_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_36 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_37 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_38 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_39 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R5_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R6_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_36 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_37 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_38 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_39 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_40 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R6_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_0 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R7_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R8_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_31 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_32 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_33 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_34 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_35 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_36 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_37 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_38 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_39 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_40 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_41 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_42 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_43 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_44 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_45 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_46 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_47 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R8_9 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_0 VDD VSS tr1um_os_sc_11t__FILL3
+XFILL_R9_1 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_10 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_11 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_12 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_13 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_14 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_15 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_16 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_17 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_18 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_19 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_2 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_20 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_21 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_22 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_23 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_24 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_25 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_26 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_27 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_28 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_29 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_3 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_30 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_4 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_5 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_6 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_7 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_8 VDD VSS tr1um_os_sc_11t__FILL2
+XFILL_R9_9 VDD VSS tr1um_os_sc_11t__FILL2
+.ENDS c4004_core
+
+.subckt ADB VDD An Ax Ap VSS
+*.PININFO Ap:O Ax:I VDD:B VSS:B An:O
+MXM3 An Ax VDD VDD PMOS w=5.4u l=1u
+MXM7 An Ax VSS VSS NMOS w=3.4u l=1u
+MXM1 Ap An VDD VDD PMOS w=5.4u l=1u
+MXM2 Ap An VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt BIT_CELL VDD WL BLn BLp VSS
+*.PININFO VDD:B VSS:B WL:I BLp:B BLn:B
+MXM1 net2 net1 VSS VSS NMOS w=3.4u l=1u
+MXM2 net1 net2 VSS VSS NMOS w=3.4u l=1u
+MXM3 net2 net1 VDD VDD PMOS w=3.4u l=1u
+MXM4 net1 net2 VDD VDD PMOS w=3.4u l=1u
+MXM5 BLp WL net2 VSS NMOS w=3.4u l=1u
+MXM6 BLn WL net1 VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt BIT_CELL32 WL[0] WL[1] WL[2] WL[3] WL[4] WL[5] WL[6] WL[7] WL[8] WL[9] WL[10] WL[11] WL[12] WL[13] WL[14] WL[15] WL[16]
++ WL[17] WL[18] WL[19] WL[20] WL[21] WL[22] WL[23] WL[24] WL[25] WL[26] WL[27] WL[28] WL[29] WL[30] WL[31] BLp BLn VDD VSS
+*.PININFO WL[0:31]:I VSS:B VDD:B BLn:B BLp:B
+xCELL[0] VDD WL[0] BLn BLp VSS BIT_CELL
+xCELL[1] VDD WL[1] BLn BLp VSS BIT_CELL
+xCELL[2] VDD WL[2] BLn BLp VSS BIT_CELL
+xCELL[3] VDD WL[3] BLn BLp VSS BIT_CELL
+xCELL[4] VDD WL[4] BLn BLp VSS BIT_CELL
+xCELL[5] VDD WL[5] BLn BLp VSS BIT_CELL
+xCELL[6] VDD WL[6] BLn BLp VSS BIT_CELL
+xCELL[7] VDD WL[7] BLn BLp VSS BIT_CELL
+xCELL[8] VDD WL[8] BLn BLp VSS BIT_CELL
+xCELL[9] VDD WL[9] BLn BLp VSS BIT_CELL
+xCELL[10] VDD WL[10] BLn BLp VSS BIT_CELL
+xCELL[11] VDD WL[11] BLn BLp VSS BIT_CELL
+xCELL[12] VDD WL[12] BLn BLp VSS BIT_CELL
+xCELL[13] VDD WL[13] BLn BLp VSS BIT_CELL
+xCELL[14] VDD WL[14] BLn BLp VSS BIT_CELL
+xCELL[15] VDD WL[15] BLn BLp VSS BIT_CELL
+xCELL[16] VDD WL[16] BLn BLp VSS BIT_CELL
+xCELL[17] VDD WL[17] BLn BLp VSS BIT_CELL
+xCELL[18] VDD WL[18] BLn BLp VSS BIT_CELL
+xCELL[19] VDD WL[19] BLn BLp VSS BIT_CELL
+xCELL[20] VDD WL[20] BLn BLp VSS BIT_CELL
+xCELL[21] VDD WL[21] BLn BLp VSS BIT_CELL
+xCELL[22] VDD WL[22] BLn BLp VSS BIT_CELL
+xCELL[23] VDD WL[23] BLn BLp VSS BIT_CELL
+xCELL[24] VDD WL[24] BLn BLp VSS BIT_CELL
+xCELL[25] VDD WL[25] BLn BLp VSS BIT_CELL
+xCELL[26] VDD WL[26] BLn BLp VSS BIT_CELL
+xCELL[27] VDD WL[27] BLn BLp VSS BIT_CELL
+xCELL[28] VDD WL[28] BLn BLp VSS BIT_CELL
+xCELL[29] VDD WL[29] BLn BLp VSS BIT_CELL
+xCELL[30] VDD WL[30] BLn BLp VSS BIT_CELL
+xCELL[31] VDD WL[31] BLn BLp VSS BIT_CELL
+.ends
+
+.subckt DEC VDD PRx WL A2x A1x A0x VSS A3x
+*.PININFO WL:O PRx:I A2x:I A1x:I A0x:I VDD:B VSS:B A3x:I
+MXM1 WL net1 VDD VDD PMOS w=13.6u l=1u
+MXM2 net2 A2x net3 VSS NMOS w=3.4u l=1u
+MXM3 net1 PRx VDD VDD PMOS w=3.4u l=1u
+MXM4 WL net1 VSS VSS NMOS w=13.6u l=1u
+MXM5 net3 A1x net4 VSS NMOS w=3.4u l=1u
+MXM6 net4 A0x net5 VSS NMOS w=3.4u l=1u
+MXM7 net5 PRx VSS VSS NMOS w=3.4u l=1u
+MXM9 net1 A3x net2 VSS NMOS w=3.4u l=1u
+.ends
+
+.SUBCKT OSS_DRV OUT HIZ vdd \$16 \$17 GND|gnd
+* device instance $1 r0 *1 47.8,13.5 PMOS
+M$1 \$17 \$13 vdd vdd PMOS L=1u W=20.8u AS=56.68p AD=58.24p PS=47u PD=52.8u
+* device instance $2 r0 *1 -37.2,5.3 PMOS
+M$2 \$14 HIZ \$12 vdd PMOS L=1u W=10.4u AS=29.12p AD=6.24p PS=26.4u PD=11.6u
+* device instance $3 r0 *1 -37.2,7.5 PMOS
+M$3 vdd \$8 \$14 vdd PMOS L=1u W=10.4u AS=6.24p AD=26p PS=11.6u PD=15.4u
+* device instance $4 r0 *1 -37.2,13.5 PMOS
+M$4 \$16 \$12 vdd vdd PMOS L=1u W=20.8u AS=55.12p AD=58.24p PS=41.8u PD=52.8u
+* device instance $6 r0 *1 34.6,-0.5 PMOS
+M$6 vdd HIZ \$6 vdd PMOS L=1u W=5.2u AS=14.56p AD=7.8p PS=16u PD=8.2u
+* device instance $7 r0 *1 34.6,3.5 PMOS
+M$7 \$13 \$6 vdd vdd PMOS L=1u W=5.2u AS=7.8p AD=7.8p PS=8.2u PD=8.2u
+* device instance $8 r0 *1 34.6,7.5 PMOS
+M$8 vdd \$8 \$13 vdd PMOS L=1u W=5.2u AS=7.8p AD=13p PS=8.2u PD=10.2u
+* device instance $10 r0 *1 -46.4,-0.5 PMOS
+M$10 vdd OUT \$8 vdd PMOS L=1u W=5.2u AS=14.56p AD=22.36p PS=16u PD=19u
+* device instance $11 r0 *1 8.5,13.5 NMOS
+M$11 \$17 \$13 GND|gnd GND|gnd NMOS L=1u W=6.8u AS=18.02p AD=19.04p PS=20.8u
++ PD=24.8u
+* device instance $12 r0 *1 -8.5,13.5 NMOS
+M$12 \$16 \$12 GND|gnd GND|gnd NMOS L=1u W=6.8u AS=18.02p AD=19.04p PS=20.8u
++ PD=24.8u
+* device instance $13 r0 *1 -13.3,-0.5 NMOS
+M$13 GND|gnd OUT \$8 GND|gnd NMOS L=1u W=3.4u AS=9.52p AD=5.1p PS=12.4u PD=6.4u
+* device instance $14 r0 *1 -13.3,3.5 NMOS
+M$14 \$12 HIZ GND|gnd GND|gnd NMOS L=1u W=3.4u AS=5.1p AD=5.1p PS=6.4u PD=6.4u
+* device instance $15 r0 *1 -13.3,7.5 NMOS
+M$15 GND|gnd \$8 \$12 GND|gnd NMOS L=1u W=3.4u AS=5.1p AD=8.5p PS=6.4u PD=8.4u
+* device instance $17 r0 *1 13.3,5.3 NMOS
+M$17 \$15 \$6 \$13 GND|gnd NMOS L=1u W=3.4u AS=9.52p AD=2.04p PS=12.4u PD=4.6u
+* device instance $18 r0 *1 13.3,7.5 NMOS
+M$18 GND|gnd \$8 \$15 GND|gnd NMOS L=1u W=3.4u AS=2.04p AD=8.5p PS=4.6u PD=8.4u
+* device instance $20 r0 *1 8.5,-0.5 NMOS
+M$20 GND|gnd HIZ \$6 GND|gnd NMOS L=1u W=3.4u AS=9.52p AD=9.52p PS=12.4u
++ PD=12.4u
+* device instance $21 r0 *1 -13.2,-8.4 DN
+D$21 GND|gnd OUT DN A=12.96p P=14.4u
+* device instance $22 r0 *1 8.6,-8.4 DN
+D$22 GND|gnd HIZ DN A=12.96p P=14.4u
+.ENDS OSS_DRV
+
+.SUBCKT OSS_ESD_5V_DIO PAD VDD HIZ OUT VSS
+* cell instance $1 r90 *1 -130,0
+X$1 PAD VDD \$10 OSS_PCH_DRV
+* cell instance $2 r90 *1 130,0
+X$2 PAD \$8 VSS OSS_NCH_DRV
+* cell instance $5 m0 *1 0,107.8
+X$5 OUT HIZ VDD \$10 \$8 VSS OSS_DRV
+.ENDS OSS_ESD_5V_DIO
+
+.SUBCKT OSS_ESD_5V_VDD PAD|VDD VSS
+* cell instance $1 r270 *1 -130,0
+X$1 VSS PAD|VDD OSS_PCH_ESD
+* cell instance $3 r90 *1 130,0
+X$3 PAD|VDD VSS OSS_NCH_ESD
+.ENDS OSS_ESD_5V_VDD
+
+.SUBCKT OSS_ESD_5V_VSS VDD PAD|VSS
+* cell instance $1 r270 *1 130,0
+X$1 VDD PAD|VSS OSS_NCH_ESD
+* cell instance $2 r90 *1 -130,0
+X$2 PAD|VSS VDD OSS_PCH_ESD
+.ENDS OSS_ESD_5V_VSS
+
+.SUBCKT OSS_NCH_DRV PAD \$14 VSS
+* device instance $1 r0 *1 -65.5,0 MNE
+M$1 VSS VSS PAD VSS MNE L=2u W=350u AS=2648.04p AD=2175p PS=504.36u PD=437u
+* device instance $8 r0 *1 35.5,0 MNE
+M$8 PAD \$14 VSS VSS MNE L=2u W=150u AS=875p AD=1348.04p PS=185u PD=252.36u
+.ENDS OSS_NCH_DRV
+
+.SUBCKT OSS_NCH_ESD PAD VSS
+* device instance $1 r0 *1 -65.5,0 MNE
+M$1 VSS VSS PAD VSS MNE L=2u W=500u AS=3523.04p AD=3523.04p PS=689.36u
++ PD=689.36u
+.ENDS OSS_NCH_ESD
+
+.SUBCKT OSS_PCH_DRV PAD VDD \$3
+* device instance $1 r0 *1 -65.5,0 MPE
+M$1 VDD VDD PAD VDD MPE L=2u W=200u AS=1573.04p AD=1300p PS=311.36u PD=252u
+* device instance $5 r0 *1 -5.5,0 MPE
+M$5 VDD \$3 PAD VDD MPE L=2u W=300u AS=1950p AD=2223.04p PS=378u PD=437.36u
+.ENDS OSS_PCH_DRV
+
+.SUBCKT OSS_PCH_ESD PAD VDD
+* device instance $1 r0 *1 -65.5,0 MPE
+M$1 VDD VDD PAD VDD MPE L=2u W=500u AS=3523.04p AD=3523.04p PS=689.36u
++ PD=689.36u
+.ENDS OSS_PCH_ESD
+
+.subckt PDEC VDD PR1 CE VSS A4n A4p PR0
+*.PININFO PR0:O CE:I VDD:B VSS:B A4n:I PR1:O A4p:I
+MXM3 net1 net2 VDD VDD PMOS w=3.4u l=1u
+MXM7 net5 net2 VSS VSS NMOS w=3.4u l=1u
+MXM1 PR0 net1 VDD VDD PMOS w=6.8u l=1u
+MXM2 PR0 net1 VSS VSS NMOS w=3.4u l=1u
+MXM4 net1 A4n net5 VSS NMOS w=3.4u l=1u
+MXM5 net2 net3 VDD VDD PMOS w=3.4u l=1u
+MXM6 net2 net3 VSS VSS NMOS w=3.4u l=1u
+MXM8 net3 CE VDD VDD PMOS w=3.4u l=1u
+MXM9 net3 CE VSS VSS NMOS w=3.4u l=1u
+MXM10 net4 net2 VDD VDD PMOS w=3.4u l=1u
+MXM11 net6 net2 VSS VSS NMOS w=3.4u l=1u
+MXM12 PR1 net4 VDD VDD PMOS w=6.8u l=1u
+MXM13 PR1 net4 VSS VSS NMOS w=3.4u l=1u
+MXM14 net4 A4p net6 VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt SA VDD PRn DO BLp BLn LATp VSS
+*.PININFO BLp:B BLn:B LATp:I VDD:B VSS:B DO:B PRn:I
+MXM1 SENp BLn net3 VSS NMOS w=5.4u l=1u
+MXM2 net1 SENp net2 VSS NMOS w=5.4u l=1u
+MXM3 SENn LATp VDD VDD PMOS w=6.8u l=1u
+MXM4 DO SENn VDD VDD PMOS w=10.8u l=1u
+MXM5 SENn SENp VDD VDD PMOS w=3.4u l=1u
+MXM6 net2 LATp VSS VSS NMOS w=10.8u l=1u
+MXM7 SENn BLp net1 VSS NMOS w=5.4u l=1u
+MXM8 net3 SENn net2 VSS NMOS w=5.4u l=1u
+MXM9 SENp LATp VDD VDD PMOS w=6.8u l=1u
+MXM11 SENp SENn VDD VDD PMOS w=3.4u l=1u
+MXM12 DO SENn VSS VSS NMOS w=6.8u l=1u
+MXM10 net4 SENp VDD VDD PMOS w=10.8u l=1u
+MXM13 net4 SENp VSS VSS NMOS w=6.8u l=1u
+MXM14 BLn PRn VDD VDD PMOS w=3.4u l=1.6u
+MXM15 BLp PRn VDD VDD PMOS w=3.4u l=1.6u
+MXM16 SENn SENp net2 VSS NMOS w=3.4u l=1u
+MXM17 SENp SENn net2 VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt SACTR PRn CE WR VDD VSS LATp CEp
+*.PININFO PRn:O CE:I VDD:B VSS:B LATp:O WR:I CEp:O
+MXM3 net1 CE VDD VDD PMOS w=3.4u l=1u
+MXM7 net1 CE VSS VSS NMOS w=3.4u l=1u
+MXM6 PRn net3 net2 VSS NMOS w=6.8u l=1u
+MXM8 PRn net1 VDD VDD PMOS w=6.8u l=1u
+MXM10 net2 net1 VSS VSS NMOS w=6.8u l=1u
+MXM11 PRn net3 VDD VDD PMOS w=6.8u l=1u
+MXM9 net3 PR_DLY VDD VDD PMOS w=3.4u l=2u
+MXM12 net3 PR_DLY VSS VSS NMOS w=3.4u l=2u
+MXM13 PR_DLY net1 VDD VDD PMOS w=3.4u l=1u
+MXM14 PR_DLY net1 VSS VSS NMOS w=3.4u l=10u
+MXM15 VDD PR_DLY VDD VDD PMOS w=3.4u l=6u
+MXM1 LATp net5 net6 VSS NMOS w=6.8u l=1u
+MXM4 LATp PRn VDD VDD PMOS w=6.8u l=1u
+MXM16 net6 PRn VSS VSS NMOS w=6.8u l=1u
+MXM21 net4 LAT_DLY VDD VDD PMOS w=3.4u l=2u
+MXM22 net4 LAT_DLY VSS VSS NMOS w=3.4u l=2u
+MXM23 LAT_DLY PRn VDD VDD PMOS w=3.4u l=1u
+MXM24 LAT_DLY PRn VSS VSS NMOS w=3.4u l=10u
+MXM25 VDD LAT_DLY VDD VDD PMOS w=3.4u l=4.2u
+MXM27 net5 WR net7 VDD PMOS w=3.4u l=1u
+MXM28 net5 net4 VSS VSS NMOS w=3.4u l=1u
+MXM17 net7 net4 VDD VDD PMOS w=3.4u l=1u
+MXM18 net5 WR VSS VSS NMOS w=3.4u l=1u
+MXM5 LATp net5 VDD VDD PMOS w=6.8u l=1u
+MXM2 CEp net1 VDD VDD PMOS w=3.4u l=1u
+MXM19 CEp net1 VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt SRAM128 CE DIN[0] DIN[1] DIN[2] DIN[3] VSS VDD A1 A4 A0 A2 A3 WR DO[0] DO[1] DO[2] DO[3]
+*.PININFO CE:I DIN[0:3]:I VSS:B VDD:B A1:I A4:I A0:I A2:I A3:I WR:I DO[0:3]:O
+xPDEC VDD PR1 CE VSS A4n A4p PR0 PDEC
+xADB[0] VDD A0n A0 A0p VSS ADB
+xADB[1] VDD A1n A1 A1p VSS ADB
+xADB[2] VDD A2n A2 A2p VSS ADB
+xADB[3] VDD A3n A3 A3p VSS ADB
+xADB[4] VDD A4n A4 A4p VSS ADB
+xSRAM PR0 PR1 A0p A1p A2p A3p A0n A1n A2n A3n BLp[0] BLp[1] BLp[2] BLp[3] BLn[0] BLn[1] BLn[2] BLn[3] VDD VSS SRAM_32x4
+xSA4 CE WR BLp[0] BLp[1] BLp[2] BLp[3] BLn[0] BLn[1] BLn[2] BLn[3] VDD VSS DO[0] DO[1] DO[2] DO[3] CEp SRAM_SA4
+xWD4 DIN[0] DIN[1] DIN[2] DIN[3] CEp WR BLp[0] BLp[1] BLp[2] BLp[3] BLn[0] BLn[1] BLn[2] BLn[3] VDD VSS SRAM_WD4
+.ends
+
+.subckt SRAM_32x4 PR0 PR1 A0p A1p A2p A3p A0n A1n A2n A3n BLp[0] BLp[1] BLp[2] BLp[3] BLn[0] BLn[1] BLn[2] BLn[3] VDD VSS
+*.PININFO PR0,PR1:I BLn[0:3]:B BLp[0:3]:B A0n,A1n,A2n,A3n:I A0p,A1p,A2p,A3p:I VSS:B VDD:B
+xCELL[0] WL[0] WL[1] WL[2] WL[3] WL[4] WL[5] WL[6] WL[7] WL[8] WL[9] WL[10] WL[11] WL[12] WL[13] WL[14] WL[15] WL[16] WL[17]
++ WL[18] WL[19] WL[20] WL[21] WL[22] WL[23] WL[24] WL[25] WL[26] WL[27] WL[28] WL[29] WL[30] WL[31] BLp[0] BLn[0] VDD VSS BIT_CELL32
+xCELL[1] WL[0] WL[1] WL[2] WL[3] WL[4] WL[5] WL[6] WL[7] WL[8] WL[9] WL[10] WL[11] WL[12] WL[13] WL[14] WL[15] WL[16] WL[17]
++ WL[18] WL[19] WL[20] WL[21] WL[22] WL[23] WL[24] WL[25] WL[26] WL[27] WL[28] WL[29] WL[30] WL[31] BLp[1] BLn[1] VDD VSS BIT_CELL32
+xCELL[2] WL[0] WL[1] WL[2] WL[3] WL[4] WL[5] WL[6] WL[7] WL[8] WL[9] WL[10] WL[11] WL[12] WL[13] WL[14] WL[15] WL[16] WL[17]
++ WL[18] WL[19] WL[20] WL[21] WL[22] WL[23] WL[24] WL[25] WL[26] WL[27] WL[28] WL[29] WL[30] WL[31] BLp[2] BLn[2] VDD VSS BIT_CELL32
+xCELL[3] WL[0] WL[1] WL[2] WL[3] WL[4] WL[5] WL[6] WL[7] WL[8] WL[9] WL[10] WL[11] WL[12] WL[13] WL[14] WL[15] WL[16] WL[17]
++ WL[18] WL[19] WL[20] WL[21] WL[22] WL[23] WL[24] WL[25] WL[26] WL[27] WL[28] WL[29] WL[30] WL[31] BLp[3] BLn[3] VDD VSS BIT_CELL32
+xDEC[0] VDD PR0 WL[0] A2n A1n A0n VSS A3n DEC
+xDEC[1] VDD PR0 WL[1] A2n A1n A0p VSS A3n DEC
+xDEC[2] VDD PR0 WL[2] A2n A1p A0n VSS A3n DEC
+xDEC[3] VDD PR0 WL[3] A2n A1p A0p VSS A3n DEC
+xDEC[4] VDD PR0 WL[4] A2p A1n A0n VSS A3n DEC
+xDEC[5] VDD PR0 WL[5] A2p A1n A0p VSS A3n DEC
+xDEC[6] VDD PR0 WL[6] A2p A1p A0n VSS A3n DEC
+xDEC[7] VDD PR0 WL[7] A2p A1p A0p VSS A3n DEC
+xDEC[8] VDD PR0 WL[8] A2n A1n A0n VSS A3p DEC
+xDEC[9] VDD PR0 WL[9] A2n A1n A0p VSS A3p DEC
+xDEC[10] VDD PR0 WL[10] A2n A1p A0n VSS A3p DEC
+xDEC[11] VDD PR0 WL[11] A2n A1p A0p VSS A3p DEC
+xDEC[12] VDD PR0 WL[12] A2p A1n A0n VSS A3p DEC
+xDEC[13] VDD PR0 WL[13] A2p A1n A0p VSS A3p DEC
+xDEC[14] VDD PR0 WL[14] A2p A1p A0n VSS A3p DEC
+xDEC[15] VDD PR0 WL[15] A2p A1p A0p VSS A3p DEC
+xDEC[16] VDD PR1 WL[16] A2n A1n A0n VSS A3n DEC
+xDEC[17] VDD PR1 WL[17] A2n A1n A0p VSS A3n DEC
+xDEC[18] VDD PR1 WL[18] A2n A1p A0n VSS A3n DEC
+xDEC[19] VDD PR1 WL[19] A2n A1p A0p VSS A3n DEC
+xDEC[20] VDD PR1 WL[20] A2p A1n A0n VSS A3n DEC
+xDEC[21] VDD PR1 WL[21] A2p A1n A0p VSS A3n DEC
+xDEC[22] VDD PR1 WL[22] A2p A1p A0n VSS A3n DEC
+xDEC[23] VDD PR1 WL[23] A2p A1p A0p VSS A3n DEC
+xDEC[24] VDD PR1 WL[24] A2n A1n A0n VSS A3p DEC
+xDEC[25] VDD PR1 WL[25] A2n A1n A0p VSS A3p DEC
+xDEC[26] VDD PR1 WL[26] A2n A1p A0n VSS A3p DEC
+xDEC[27] VDD PR1 WL[27] A2n A1p A0p VSS A3p DEC
+xDEC[28] VDD PR1 WL[28] A2p A1n A0n VSS A3p DEC
+xDEC[29] VDD PR1 WL[29] A2p A1n A0p VSS A3p DEC
+xDEC[30] VDD PR1 WL[30] A2p A1p A0n VSS A3p DEC
+xDEC[31] VDD PR1 WL[31] A2p A1p A0p VSS A3p DEC
+.ends
+
+.subckt SRAM_SA4 CE WR BLp[0] BLp[1] BLp[2] BLp[3] BLn[0] BLn[1] BLn[2] BLn[3] VDD VSS DO[0] DO[1] DO[2] DO[3] CEp
+*.PININFO CE:I VSS:B VDD:B WR:I DO[0:3]:O BLn[0:3]:B BLp[0:3]:B CEp:O
+xSA[0] VDD PRn DO[0] BLp[0] BLn[0] LATp VSS SA
+xSA[1] VDD PRn DO[1] BLp[1] BLn[1] LATp VSS SA
+xSA[2] VDD PRn DO[2] BLp[2] BLn[2] LATp VSS SA
+xSA[3] VDD PRn DO[3] BLp[3] BLn[3] LATp VSS SA
+xCTL PRn CE WR VDD VSS LATp CEp SACTR
+.ends
+
+.subckt SRAM_WD4 DIN[0] DIN[1] DIN[2] DIN[3] CE WR BLp[0] BLp[1] BLp[2] BLp[3] BLn[0] BLn[1] BLn[2] BLn[3] VDD VSS
+*.PININFO CE:I DIN[0:3]:I VSS:B VDD:B WR:I BLn[0:3]:B BLp[0:3]:B
+xWDRV[0] VDD WRn BLp[0] BLn[0] WRp VSS DIN[0] WDRV
+xWDRV[1] VDD WRn BLp[1] BLn[1] WRp VSS DIN[1] WDRV
+xWDRV[2] VDD WRn BLp[2] BLn[2] WRp VSS DIN[2] WDRV
+xWDRV[3] VDD WRn BLp[3] BLn[3] WRp VSS DIN[3] WDRV
+xWRC VDD VSS WRn CE WR WRp WRCTR
+.ends
+
+.subckt WDRV VDD WRn BLp BLn WRp VSS DIN
+*.PININFO BLn:B BLp:B DIN:I WRn:I WRp:I VDD:B VSS:B
+MXM1 BLn WRp net2 VSS NMOS w=5.4u l=1u
+MXM2 net2 Dp VSS VSS NMOS w=5.4u l=1u
+MXM3 net1 Dp VDD VDD PMOS w=9.4u l=1u
+MXM4 BLn WRn net1 VDD PMOS w=9.4u l=1u
+MXM5 Dp Dn VDD VDD PMOS w=6.8u l=1u
+MXM6 Dp Dn VSS VSS NMOS w=3.4u l=1u
+MXM7 BLp WRp net4 VSS NMOS w=5.4u l=1u
+MXM8 net4 Dn VSS VSS NMOS w=5.4u l=1u
+MXM9 net3 Dn VDD VDD PMOS w=9.4u l=1u
+MXM10 BLp WRn net3 VDD PMOS w=9.4u l=1u
+MXM11 Dn DIN VDD VDD PMOS w=6.8u l=1u
+MXM12 Dn DIN VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt WRCTR VDD VSS WRn CE WR WRp
+*.PININFO WRn:O CE:I VDD:B VSS:B WR:I WRp:O
+MXM1 WRp net1 VSS VSS NMOS w=6.8u l=1u
+MXM4 WRp net1 VDD VDD PMOS w=6.8u l=1u
+MXM2 net1 net2 net3 VSS NMOS w=3.4u l=1u
+MXM17 net1 net2 VDD VDD PMOS w=3.4u l=1u
+MXM18 net3 WR VSS VSS NMOS w=3.4u l=1u
+MXM19 net1 WR VDD VDD PMOS w=3.4u l=1u
+MXM5 WRn WRp VSS VSS NMOS w=6.8u l=1u
+MXM6 WRn WRp VDD VDD PMOS w=6.8u l=1u
+MXM3 net2 net4 VSS VSS NMOS w=3.4u l=1u
+MXM7 net2 net4 VDD VDD PMOS w=3.4u l=1u
+MXM8 net4 CE VSS VSS NMOS w=3.4u l=1u
+MXM9 net4 CE VDD VDD PMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__AND2_X1 A B Y VDD VSS
+*.PININFO Y:O A:I B:I VDD:B VSS:B
+MM7 net1 B VDD VDD PMOS w=10.2u l=1u
+MM1 net1 A VDD VDD PMOS w=10.2u l=1u
+MM2 Y net1 VDD VDD PMOS w=10.2u l=1u
+MM3 Y net1 VSS VSS NMOS w=3.4u l=1u
+MM4 net1 A net2 VSS NMOS w=3.4u l=1u
+MM5 net2 B VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__AND3_X1 A B C Y VDD VSS
+*.PININFO Y:O A:I B:I VDD:B VSS:B C:I
+MM4 net1 C VDD VDD PMOS w=10.2u l=1u
+MM2 net1 B VDD VDD PMOS w=10.2u l=1u
+MM3 Y net1 VDD VDD PMOS w=10.2u l=1u
+MM1 VDD A net1 VDD PMOS w=10.2u l=1u
+MM8 Y net1 VSS VSS NMOS w=3.4u l=1u
+MM5 net1 A net2 VSS NMOS w=3.4u l=1u
+MM6 net2 B net3 VSS NMOS w=3.4u l=1u
+MM7 net3 C VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__AND4_X1 A B C D Y VDD VSS
+*.PININFO Y:O A:I B:I VDD:B VSS:B C:I D:I
+MM7 net1 A net4 VSS NMOS w=3.4u l=1u
+MM5 net3 C net2 VSS NMOS w=3.4u l=1u
+MM8 Y net1 VSS VSS NMOS w=3.4u l=1u
+MM10 net2 D VSS VSS NMOS w=3.4u l=1u
+MM6 net4 B net3 VSS NMOS w=3.4u l=1u
+MM11 net1 A VDD VDD PMOS w=10.2u l=1u
+MM1 net1 D VDD VDD PMOS w=10.2u l=1u
+MM3 net1 C VDD VDD PMOS w=10.2u l=1u
+MM4 Y net1 VDD VDD PMOS w=10.2u l=1u
+MM2 net1 B VDD VDD PMOS w=10.2u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__AOI21 A1 A2 B Y VDD VSS
+*.PININFO A1:I A2:I Y:O VSS:B VDD:B B:I
+MM7 net1 A2 VDD VDD PMOS w=10.2u l=1u
+MM1 net1 A1 VDD VDD PMOS w=10.2u l=1u
+MM2 Y A1 net2 VSS NMOS w=3.4u l=1u
+MM3 net2 A2 VSS VSS NMOS w=3.4u l=1u
+MM4 Y B VSS VSS NMOS w=3.4u l=1u
+MM5 Y B net1 VDD PMOS w=10.2u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__AOI22 A1 A2 B1 B2 Y VDD VSS
+*.PININFO A1:I A2:I Y:O VSS:B VDD:B B2:I B1:I
+MM7 net1 A2 VDD VDD PMOS w=10.2u l=1u
+MM1 net1 A1 VDD VDD PMOS w=10.2u l=1u
+MM2 Y A1 net2 VSS NMOS w=3.4u l=1u
+MM3 net2 A2 VSS VSS NMOS w=3.4u l=1u
+MM4 Y B2 net3 VSS NMOS w=3.4u l=1u
+MM5 Y B2 net1 VDD PMOS w=10.2u l=1u
+MM6 Y B1 net1 VDD PMOS w=10.2u l=1u
+MM8 net3 B1 VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__BUFTH A Y VDD VSS
+*.PININFO A:I Y:O VDD:B VSS:B
+MM7 net1 A net2 VDD PMOS w=5.1u l=1u
+MM1 Y net1 VDD VDD PMOS w=10.2u l=1u
+MM3 net1 A net3 VSS NMOS w=3.4u l=1u
+MM2 Y net1 VSS VSS NMOS w=3.4u l=1u
+MM4 net2 A VDD VDD PMOS w=5.1u l=1u
+MM5 net3 A VSS VSS NMOS w=3.4u l=1u
+MM6 VSS net1 net2 VDD PMOS w=5.1u l=1u
+MM8 VDD net1 net3 VSS NMOS w=3.4u l=1u
+MM9 net2 net1 VSS VDD PMOS w=5.1u l=1u
+MM10 net3 net1 VDD VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__BUF_X2 A Y VDD VSS
+*.PININFO A:I Y:O VDD:B VSS:B
+MM7 net1 A VDD VDD PMOS w=10.2u l=1u
+MM1 Y net1 VDD VDD PMOS w=10.2u l=1u m=2
+MM3 net1 A VSS VSS NMOS w=3.4u l=1u
+MM2 Y net1 VSS VSS NMOS w=3.4u l=1u m=2
+.ends
+
+.subckt tr1um_os_sc_11t__DFFRB CK D RSTB Q QB VDD VSS
+*.PININFO VDD:B VSS:B CK:I D:I RSTB:I QB:O Q:O
+MMP3 CKB CK VDD VDD PMOS w=10.4u l=1.0u
+MMN0 CKB CK VSS VSS NMOS w=3.4u l=1.0u
+MMP4 CKP CKB VDD VDD PMOS w=10.4u l=1.0u
+MMN1 CKP CKB VSS VSS NMOS w=3.4u l=1.0u
+MMP5 n6 D VDD VDD PMOS w=5.2u l=1.0u
+MMP6 n4 CKP n6 VDD PMOS w=5.2u l=1.0u
+MMN4 n4 CKB n5 VSS NMOS w=3.4u l=1.0u
+MMN3 n5 D VSS VSS NMOS w=3.4u l=1.0u
+MMP9 QM n4 VDD VDD PMOS w=5.2u l=1.0u
+MMN7 QM n4 VSS VSS NMOS w=3.4u l=1.0u
+MMP8 n3 QM VDD VDD PMOS w=5.2u l=1.0u
+MMP7 n4 CKB n3 VDD PMOS w=5.2u l=1.0u
+MMN5 n4 CKP n3 VSS NMOS w=3.4u l=1.0u
+MMN6 n3 QM VSS VSS NMOS w=3.4u l=1.0u
+MMP10 QS CKB QM VDD PMOS w=5.2u l=1.0u
+MMN8 QM CKP QS VSS NMOS w=3.4u l=1.0u
+MMP0 QB QS VDD VDD PMOS w=5.2u l=1.0u
+MMP1 QB RSTB VDD VDD PMOS w=5.2u l=1.0u
+MMN12 QB RSTB n1 VSS NMOS w=3.4u l=1.0u
+MMN11 n1 QS VSS VSS NMOS w=3.4u l=1.0u
+MMP13 QB QS VDD VDD PMOS w=5.2u l=1.0u
+MMP14 QB RSTB VDD VDD PMOS w=5.2u l=1.0u
+MMP12 n2 QB VDD VDD PMOS w=5.2u l=1.0u
+MMP11 QS CKP n2 VDD PMOS w=5.2u l=1.0u
+MMN9 QS CKB n2 VSS NMOS w=3.4u l=1.0u
+MMN10 n2 QB VSS VSS NMOS w=3.4u l=1.0u
+MMP2 Q QB VDD VDD PMOS w=5.2u l=1.0u
+MMP15 Q QB VDD VDD PMOS w=5.2u l=1.0u
+MMN2 Q QB VSS VSS NMOS w=3.4u l=1.0u
+.ends
+
+.subckt tr1um_os_sc_11t__FILL2 VDD VSS
+*.PININFO VSS:B VDD:B
+MM7 VDD VSS VDD VDD PMOS w=15.8u l=3.2u
+MM2 VSS VDD VSS VSS NMOS w=13.1u l=3.2u
+.ends
+
+.subckt tr1um_os_sc_11t__FILL3 VDD VSS
+*.PININFO VSS:B VDD:B
+MM7 VDD VSS VDD VDD PMOS w=15.8u l=8.6u
+MM2 VSS VDD VSS VSS NMOS w=13.1u l=8.6u
+.ends
+
+.subckt tr1um_os_sc_11t__INV_X1 A Y VDD VSS
+*.PININFO A:I Y:O VSS:B VDD:B
+MM7 Y A VDD VDD PMOS w=10.2u l=1u
+MM2 Y A VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__MUX2 A B S Y VDD VSS
+*.PININFO B:I S:I Y:O VDD:B VSS:B A:I
+MM13 net1 S VDD VDD PMOS w=5.2u l=1u
+MM9 net2 B VDD VDD PMOS w=5.2u l=1u
+MM8 net4 net1 net2 VDD PMOS w=5.2u l=1u
+MM10 Y net4 VDD VDD PMOS w=11.2u l=1u
+MM2 net4 S net3 VDD PMOS w=5.2u l=1u
+MM12 net1 S VSS VSS NMOS w=3.4u l=1u
+MM3 net2 B VSS VSS NMOS w=3.4u l=1u
+MM1 Y net4 VSS VSS NMOS w=3.4u l=1u
+MM5 net3 A VSS VSS NMOS w=3.4u l=1u
+MM6 net4 S net2 VSS NMOS w=3.4u l=1u
+MM4 net4 net1 net3 VSS NMOS w=3.4u l=1u
+MM7 net3 A VDD VDD PMOS w=5.2u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__MUXDFFRB A B CK RSTB S Q QB VDD VSS
+*.PININFO VDD:B VSS:B CK:I A:I B:I S:I RSTB:I QB:O Q:O
+MMP5 CKB CK VDD VDD PMOS w=10.4u l=1.0u
+MMN11 CKB CK VSS VSS NMOS w=3.4u l=1.0u
+MMP6 CKP CKB VDD VDD PMOS w=10.4u l=1.0u
+MMN12 CKP CKB VSS VSS NMOS w=3.4u l=1.0u
+MMP0 n10 S VDD VDD PMOS w=5.2u l=1.0u
+MMN18 n10 S VSS VSS NMOS w=3.4u l=1.0u
+MMP15 n4 A VDD VDD PMOS w=5.2u l=1.0u
+MMP16 n3 S n4 VDD PMOS w=5.2u l=1.0u
+MMN14 n4 n10 n3 VSS NMOS w=3.4u l=1.0u
+MMN13 n4 A VSS VSS NMOS w=3.4u l=1.0u
+MMP18 n2 B VDD VDD PMOS w=5.2u l=1.0u
+MMP17 n3 n10 n2 VDD PMOS w=5.2u l=1.0u
+MMN15 n3 S n2 VSS NMOS w=3.4u l=1.0u
+MMN16 n2 B VSS VSS NMOS w=3.4u l=1.0u
+MMP1 n1 n3 VDD VDD PMOS w=11.2u l=1.0u
+MMN17 n1 n3 VSS VSS NMOS w=3.4u l=1.0u
+MMP14 n11 n1 VDD VDD PMOS w=5.2u l=1.0u
+MMP13 n8 CKP n11 VDD PMOS w=5.2u l=1.0u
+MMN1 n8 CKB n9 VSS NMOS w=3.4u l=1.0u
+MMN0 n9 n1 VSS VSS NMOS w=3.4u l=1.0u
+MMP10 QM n8 VDD VDD PMOS w=5.2u l=1.0u
+MMN4 QM n8 VSS VSS NMOS w=3.4u l=1.0u
+MMP11 n7 QM VDD VDD PMOS w=5.2u l=1.0u
+MMP12 n8 CKB n7 VDD PMOS w=5.2u l=1.0u
+MMN2 n8 CKP n7 VSS NMOS w=3.4u l=1.0u
+MMN3 n7 QM VSS VSS NMOS w=3.4u l=1.0u
+MMP9 QS CKB QM VDD PMOS w=5.2u l=1.0u
+MMN5 QM CKP QS VSS NMOS w=3.4u l=1.0u
+MMP2 QB QS VDD VDD PMOS w=10.4u l=1.0u
+MMP3 QB RSTB VDD VDD PMOS w=10.4u l=1.0u
+MMN9 QB RSTB n5 VSS NMOS w=3.4u l=1.0u
+MMN8 n5 QS VSS VSS NMOS w=3.4u l=1.0u
+MMP7 n6 QB VDD VDD PMOS w=5.2u l=1.0u
+MMP8 QS CKP n6 VDD PMOS w=5.2u l=1.0u
+MMN6 QS CKB n6 VSS NMOS w=3.4u l=1.0u
+MMN7 n6 QB VSS VSS NMOS w=3.4u l=1.0u
+MMP4 Q QB VDD VDD PMOS w=10.4u l=1.0u
+MMN10 Q QB VSS VSS NMOS w=3.4u l=1.0u
+.ends
+
+.subckt tr1um_os_sc_11t__NAND2 A B Y VDD VSS
+*.PININFO A:I B:I Y:O VSS:B VDD:B
+MM7 Y B VDD VDD PMOS w=10.2u l=1u
+MM1 Y A VDD VDD PMOS w=10.2u l=1u
+MM2 Y A net1 VSS NMOS w=3.4u l=1u
+MM3 net1 B VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__NAND3 A B C Y VDD VSS
+*.PININFO B:I C:I Y:O VSS:B VDD:B A:I
+MM1 Y C VDD VDD PMOS w=10.2u l=1u
+MM4 Y B VDD VDD PMOS w=10.2u l=1u
+MM6 Y A VDD VDD PMOS w=10.2u l=1u
+MM7 Y A net1 VSS NMOS w=3.4u l=1u
+MM2 net1 B net2 VSS NMOS w=3.4u l=1u
+MM3 net2 C VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__NAND4 A B C D Y VDD VSS
+*.PININFO C:I D:I Y:O VSS:B VDD:B A:I B:I
+MM4 Y D VDD VDD PMOS w=10.2u l=1u
+MM6 Y B VDD VDD PMOS w=10.2u l=1u
+MM7 Y A VDD VDD PMOS w=10.2u l=1u
+MM8 Y C VDD VDD PMOS w=10.2u l=1u
+MM1 Y A net3 VSS NMOS w=3.4u l=1u
+MM2 net2 C net1 VSS NMOS w=3.4u l=1u
+MM3 net3 B net2 VSS NMOS w=3.4u l=1u
+MM5 net1 D VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__NOR2 A B Y VDD VSS
+*.PININFO A:I B:I Y:O VDD:B VSS:B
+MM7 net1 A VDD VDD PMOS w=10.2u l=1u
+MM1 Y B net1 VDD PMOS w=10.2u l=1u
+MM2 Y A VSS VSS NMOS w=3.4u l=1u
+MM3 Y B VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__NOR3 A B C Y VDD VSS
+*.PININFO B:I A:I Y:O VDD:B VSS:B C:I
+MM7 net1 A VDD VDD PMOS w=10.2u l=1u
+MM2 net2 B net1 VDD PMOS w=10.2u l=1u
+MM3 Y C net2 VDD PMOS w=10.2u l=1u
+MM1 Y A VSS VSS NMOS w=3.4u l=1u
+MM4 Y C VSS VSS NMOS w=3.4u l=1u
+MM5 Y B VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__NOR4 A B C D Y VDD VSS
+*.PININFO B:I A:I Y:O VDD:B VSS:B C:I D:I
+MM8 net1 A VDD VDD PMOS w=10.2u l=1u
+MM2 net2 B net1 VDD PMOS w=10.2u l=1u
+MM3 net3 C net2 VDD PMOS w=10.2u l=1u
+MM6 Y D net3 VDD PMOS w=10.2u l=1u
+MM9 Y D VSS VSS NMOS w=3.4u l=1u
+MM1 Y A VSS VSS NMOS w=3.4u l=1u
+MM4 Y C VSS VSS NMOS w=3.4u l=1u
+MM5 Y B VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__OAI21 A1 A2 B Y VDD VSS
+*.PININFO A1:I A2:I Y:O VDD:B VSS:B B:I
+MM7 net1 A1 VDD VDD PMOS w=10.2u l=1u
+MM1 Y A2 net1 VDD PMOS w=10.2u l=1u
+MM2 net2 A1 VSS VSS NMOS w=3.4u l=1u
+MM3 net2 A2 VSS VSS NMOS w=3.4u l=1u
+MM4 Y B VDD VDD PMOS w=10.2u l=1u
+MM5 Y B net2 VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__OAI22 A1 A2 B1 B2 Y VDD VSS
+*.PININFO A1:I A2:I Y:O VDD:B VSS:B B1:I B2:I
+MM7 net1 A1 VDD VDD PMOS w=10.2u l=1u
+MM1 Y A2 net1 VDD PMOS w=10.2u l=1u
+MM2 net2 A1 VSS VSS NMOS w=3.4u l=1u
+MM3 net2 A2 VSS VSS NMOS w=3.4u l=1u
+MM4 Y B1 net3 VDD PMOS w=10.2u l=1u
+MM5 Y B1 net2 VSS NMOS w=3.4u l=1u
+MM6 net3 B2 VDD VDD PMOS w=10.2u l=1u
+MM8 Y B2 net2 VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__OR2 A B Y VDD VSS
+*.PININFO B:I A:I Y:O VDD:B VSS:B
+MM7 net2 A VDD VDD PMOS w=10.2u l=1u
+MM2 net1 B net2 VDD PMOS w=10.2u l=1u
+MM4 Y net1 VDD VDD PMOS w=10.2u l=1u
+MM1 net1 A VSS VSS NMOS w=3.4u l=1u
+MM3 net1 B VSS VSS NMOS w=3.4u l=1u
+MM5 Y net1 VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__OR3 A B C Y VDD VSS
+*.PININFO B:I A:I Y:O VDD:B VSS:B C:I
+MM8 net1 A VDD VDD PMOS w=10.2u l=1u
+MM2 net2 B net1 VDD PMOS w=10.2u l=1u
+MM3 net3 C net2 VDD PMOS w=10.2u l=1u
+MM7 Y net3 VDD VDD PMOS w=10.2u l=1u
+MM9 Y net3 VSS VSS NMOS w=3.4u l=1u
+MM1 net3 C VSS VSS NMOS w=3.4u l=1u
+MM4 net3 B VSS VSS NMOS w=3.4u l=1u
+MM5 net3 A VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__OR4 A B C D Y VDD VSS
+*.PININFO A:I B:I Y:O VDD:B VSS:B C:I D:I
+MM10 net1 A VDD VDD PMOS w=10.2u l=1u
+MM2 net2 B net1 VDD PMOS w=10.2u l=1u
+MM3 net4 C net2 VDD PMOS w=10.2u l=1u
+MM7 Y net3 VDD VDD PMOS w=10.2u l=1u
+MM9 net4 D net3 VDD PMOS w=10.2u l=1u
+MM11 net3 B VSS VSS NMOS w=3.4u l=1u
+MM1 net3 A VSS VSS NMOS w=3.4u l=1u
+MM4 net3 C VSS VSS NMOS w=3.4u l=1u
+MM5 net3 D VSS VSS NMOS w=3.4u l=1u
+MM6 Y net3 VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__XNOR2 A B Y VDD VSS
+*.PININFO VDD:B VSS:B A:I B:I Y:O
+MM10 net1 B VDD VDD PMOS w=10.2u l=1u
+MM1 net1 A VDD VDD PMOS w=10.2u l=1u
+MM2 Y net1 VDD VDD PMOS w=10.2u l=1u
+MM3 net4 B VDD VDD PMOS w=10.2u l=1u
+MM4 Y A net4 VDD PMOS w=10.2u l=1u
+MM11 net1 B net3 VSS NMOS w=3.4u l=1u
+MM5 net3 A VSS VSS NMOS w=3.4u l=1u
+MM6 Y net1 net2 VSS NMOS w=3.4u l=1u
+MM7 net2 B VSS VSS NMOS w=3.4u l=1u
+MM8 net2 A VSS VSS NMOS w=3.4u l=1u
+.ends
+
+.subckt tr1um_os_sc_11t__XOR2 A B Y VDD VSS
+*.PININFO VDD:B VSS:B A:I B:I Y:O
+MM10 net1 A VDD VDD PMOS w=10.2u l=1u
+MM1 net2 B net1 VDD PMOS w=10.2u l=1u
+MM8 net3 B VDD VDD PMOS w=10.2u l=1u
+MM2 net3 A VDD VDD PMOS w=10.2u l=1u
+MM9 Y net2 net3 VDD PMOS w=10.2u l=1u
+MM3 net2 A VSS VSS NMOS w=3.4u l=1u
+MM4 net2 B VSS VSS NMOS w=3.4u l=1u
+MM5 Y net2 VSS VSS NMOS w=3.4u l=1u
+MM7 net4 B VSS VSS NMOS w=3.4u l=1u
+MM6 Y A net4 VSS NMOS w=3.4u l=1u
+.ends
+
