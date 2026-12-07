@@ -1,10 +1,10 @@
 # ==============================================================================
 # OpenSUSI x Google AI-Assisted Chip Design Platform — Standardized Design CI
 # Policy: PREFIX (Fixed by OpenSUSI; do not modify in designer repositories)
-# Supports:
-#   - Full 10-gate deterministic sign-off inside ghcr.io/opensusi/opensusi-eda:v0.4.0
-#   - Optional GCP Cloud Batch dispatch
-#   - Pattern B Pre-built Bundle GitHub Release publishing (on v* tag or dispatch)
+# Runs:
+#   1. validate    — Template policy, design.yaml schema, and pin mapping check
+#   2. eda-signoff — Full 10-gate sign-off inside ghcr.io/opensusi/opensusi-eda:v0.4.0
+#                    and upload of GDSII_MDP / GDSII_drawing submission artifacts
 # ==============================================================================
 name: design-ci
 
@@ -13,40 +13,19 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      execution_backend:
-        description: "EDA execution backend (github-container | gcp-batch)"
-        required: false
-        default: "github-container"
-        type: choice
-        options:
-          - github-container
-          - gcp-batch
       shuttle_id:
         description: "Target MPW shuttle ID recorded in submission.json"
         required: false
         default: "tr1um-mpw-2027test"
-        type: string
-      publish_release:
-        description: "Publish Pattern B bundle as a GitHub Release (requires tag or auto-tag)"
-        required: false
-        default: false
-        type: boolean
-      release_tag:
-        description: "Release tag when publish_release=true (e.g. v1.0.0)"
-        required: false
-        default: ""
         type: string
 
 concurrency:
   group: design-ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  OPENSUSI_EDA_CONTAINER: "ghcr.io/opensusi/opensusi-eda:v0.4.0"
-
 jobs:
   # ----------------------------------------------------------------------------
-  # 1. Template Governance & Schema Validation (Always runs on every push/PR)
+  # 1. Template Governance & Schema Validation
   # ----------------------------------------------------------------------------
   validate:
     runs-on: ubuntu-24.04
@@ -56,9 +35,6 @@ jobs:
       top_cell: ${{ steps.cfg.outputs.top_cell }}
       pdk_name: ${{ steps.cfg.outputs.pdk_name }}
       mdp_file: ${{ steps.cfg.outputs.mdp_file }}
-      gcp_enabled: ${{ steps.cfg.outputs.gcp_enabled }}
-      effective_release_tag: ${{ steps.cfg.outputs.effective_release_tag }}
-      should_publish_release: ${{ steps.cfg.outputs.should_publish_release }}
 
     steps:
       - name: Checkout repository (with PDK submodule)
@@ -78,12 +54,9 @@ jobs:
 
       - name: Export design metadata
         id: cfg
-        env:
-          INPUT_PUBLISH_RELEASE: ${{ inputs.publish_release }}
-          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import os, sys
+          import sys
           from pathlib import Path
           sys.path.insert(0, "scripts")
           from config_loader import load_design_and_pdk
@@ -93,139 +66,18 @@ jobs:
           print(f"top_cell={design['design']['top_cell']}")
           print(f"pdk_name={pdk['name']}")
           print(f"mdp_file={design.get('signoff', {}).get('mdp', {}).get('file', '')}")
-          print(f"gcp_enabled={'true' if design.get('gcp', {}).get('enabled') else 'false'}")
-
-          ref_type = os.environ.get("GITHUB_REF_TYPE", "")
-          ref_name = os.environ.get("GITHUB_REF_NAME", "")
-          in_pub = os.environ.get("INPUT_PUBLISH_RELEASE", "").lower() == "true"
-          in_tag = os.environ.get("INPUT_RELEASE_TAG", "").strip()
-
-          if ref_type == "tag" and ref_name.startswith("v"):
-              tag = ref_name
-              pub = True
-          elif in_pub:
-              tag = in_tag or f"v0.0.{os.environ.get('GITHUB_RUN_NUMBER', '1')}"
-              pub = True
-          else:
-              tag = ""
-              pub = False
-
-          print(f"effective_release_tag={tag}")
-          print(f"should_publish_release={'true' if pub else 'false'}")
           PY
 
   # ----------------------------------------------------------------------------
-  # 2. GCP Design Execution Platform Dispatch (Optional: active when WIF set)
-  # ----------------------------------------------------------------------------
-  gcp-eda-dispatch:
-    runs-on: ubuntu-24.04
-    needs: validate
-    if: >-
-      (inputs.execution_backend == 'gcp-batch' || needs.validate.outputs.gcp_enabled == 'true') &&
-      vars.GCP_WORKLOAD_IDENTITY_PROVIDER != ''
-    permissions:
-      contents: read
-      id-token: write
-
-    steps:
-      - name: Checkout repository (with PDK submodule)
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          token: ${{ secrets.PDK_SUBMODULE_TOKEN || github.token }}
-
-      - name: Authenticate to Google Cloud (Workload Identity Federation)
-        uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
-
-      - name: Setup Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
-
-      - name: Stage Snapshot to GCS & Submit GCP Cloud Batch Job
-        env:
-          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-          GCP_REGION: ${{ vars.GCP_REGION || 'asia-northeast1' }}
-          GCS_BUCKET: ${{ vars.GCS_ARTIFACT_BUCKET }}
-          BATCH_SA: ${{ vars.GCP_BATCH_SERVICE_ACCOUNT }}
-          GCS_PDK_URI: ${{ vars.GCS_PDK_URI }}
-          EDA_IMAGE: ${{ vars.OPENSUSI_EDA_CONTAINER || env.OPENSUSI_EDA_CONTAINER }}
-        run: |
-          set -euo pipefail
-          REPO_SLUG="$(echo "${GITHUB_REPOSITORY##*/}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g')"
-          JOB_ID="eda-${REPO_SLUG:0:20}-${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}"
-          JOB_ID="$(echo "${JOB_ID}" | cut -c1-63 | sed 's/-$//')"
-          GCS_PREFIX="${GCS_BUCKET%/}/jobs/${REPO_SLUG}/${JOB_ID}"
-
-          tar -czf /tmp/repo.tar.gz --exclude='.git' --exclude='output/*' .
-          gcloud storage cp /tmp/repo.tar.gz "${GCS_PREFIX}/input/repo.tar.gz"
-
-          cat > /tmp/batch-job.json <<EOF
-          {
-            "taskGroups": [{
-              "taskSpec": {
-                "runnables": [{ "container": { "imageUri": "${EDA_IMAGE}" } }],
-                "computeResource": { "cpuMilli": 4000, "memoryMib": 14336, "bootDiskMib": 30720 },
-                "maxRetryCount": 1,
-                "maxRunDuration": "3600s",
-                "environment": {
-                  "variables": {
-                    "GCS_INPUT_URI": "${GCS_PREFIX}/input/repo.tar.gz",
-                    "GCS_OUTPUT_URI": "${GCS_PREFIX}/output",
-                    "GCS_PDK_URI": "${GCS_PDK_URI}",
-                    "FLOW_CMD": "bash flow/run_all.sh"
-                  }
-                }
-              },
-              "taskCount": 1,
-              "parallelism": 1
-            }],
-            "allocationPolicy": {
-              "instances": [{ "policy": { "machineType": "e2-standard-4", "provisioningModel": "SPOT" } }],
-              "serviceAccount": { "email": "${BATCH_SA}" }
-            },
-            "logsPolicy": { "destination": "CLOUD_LOGGING" }
-          }
-          EOF
-
-          gcloud batch jobs submit "${JOB_ID}" \
-            --project="${GCP_PROJECT_ID}" \
-            --location="${GCP_REGION}" \
-            --config=/tmp/batch-job.json
-
-          while true; do
-            STATE="$(gcloud batch jobs describe "${JOB_ID}" --project="${GCP_PROJECT_ID}" --location="${GCP_REGION}" --format='value(status.state)')"
-            echo "Cloud Batch ${JOB_ID}: state=${STATE}"
-            case "${STATE}" in
-              SUCCEEDED) break ;;
-              FAILED|DELETION_IN_PROGRESS)
-                gcloud storage cp "${GCS_PREFIX}/output/reports/summary.json" output/reports/summary.json 2>/dev/null || true
-                exit 1
-                ;;
-            esac
-            sleep 15
-          done
-
-          mkdir -p output/reports output/gds output/package
-          gcloud storage cp -r "${GCS_PREFIX}/output/*" output/ || true
-          cat output/reports/summary.json
-
-  # ----------------------------------------------------------------------------
-  # 3. Full 10-Gate EDA Execution & Pattern B Packaging (Pinned v0.4.0 Container)
+  # 2. Full 10-Gate EDA Sign-Off & Submission Artifacts (Pinned v0.4.0 Container)
   # ----------------------------------------------------------------------------
   eda-signoff:
     runs-on: ubuntu-24.04
     needs: validate
-    if: inputs.execution_backend != 'gcp-batch'
     permissions:
       contents: read
-      packages: read
     container:
       image: ghcr.io/opensusi/opensusi-eda:v0.4.0
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
       options: --user 0
 
     steps:
@@ -244,14 +96,11 @@ jobs:
         run: |
           bash flow/run_all.sh
 
-      - name: Package Pattern B Submission Bundle (with Release Provenance)
+      - name: Package MPW Submission Bundle
         env:
           SHUTTLE_ID: ${{ inputs.shuttle_id || 'tr1um-mpw-2027test' }}
-          SUBMISSION_RELEASE_TAG: ${{ needs.validate.outputs.effective_release_tag }}
         run: |
-          python3 scripts/package.py \
-            --shuttle-id "${SHUTTLE_ID}" \
-            --release-tag "${SUBMISSION_RELEASE_TAG}"
+          python3 scripts/package.py --shuttle-id "${SHUTTLE_ID}"
 
       - name: Write Sign-Off & Wix/Portal Submission Summary
         env:
@@ -303,7 +152,7 @@ jobs:
           retention-days: 90
           path: output/gds/${{ needs.validate.outputs.top_cell }}.gds
 
-      - name: Upload EDA Artifacts (GDSII, Reports, Logs, Pattern B Submission Bundle)
+      - name: Upload EDA Artifacts (GDSII, Reports, Logs, Submission Bundle)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -315,59 +164,3 @@ jobs:
             output/reports/
             output/logs/
             output/package/
-
-  # ----------------------------------------------------------------------------
-  # 4. Publish Pattern B Bundle to GitHub Release (for Aggregation Site Issue)
-  # ----------------------------------------------------------------------------
-  publish-bundle-release:
-    runs-on: ubuntu-24.04
-    needs: [validate, eda-signoff]
-    if: needs.validate.outputs.should_publish_release == 'true'
-    permissions:
-      contents: write
-
-    steps:
-      - name: Download Signed-Off Bundle Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: mpw-artifacts-${{ needs.validate.outputs.top_cell }}
-          path: artifact
-
-      - name: Publish GitHub Release with Pattern B Assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.validate.outputs.effective_release_tag }}
-          TOP_CELL: ${{ needs.validate.outputs.top_cell }}
-          PROJECT_ID: ${{ needs.validate.outputs.project_id }}
-        run: |
-          set -euo pipefail
-          BUNDLE="artifact/package/${TOP_CELL}_mpw_bundle.tar.gz"
-          SUB="artifact/package/submission.json"
-          SUM="artifact/reports/summary.json"
-          SHAS="artifact/package/SHA256SUMS.txt"
-          BUNDLE_SHA="$(python3 -c "import json; print(json.load(open('${SUB}'))['artifacts']['bundle']['sha256'])")"
-          BUNDLE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${TOP_CELL}_mpw_bundle.tar.gz"
-
-          cat > /tmp/release_notes.md <<EOF
-          ## Pattern B MPW Submission Bundle (\`${PROJECT_ID}\`)
-
-          Signed off inside \`ghcr.io/opensusi/opensusi-eda:v0.4.0\` (all 10 gates PASS).
-
-          ### Copy into \`OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST\` Issue Form (\`Template Bundle Submission\`)
-          - **project_id**: \`${PROJECT_ID}\`
-          - **bundle_url**: \`${BUNDLE_URL}\`
-          - **bundle_sha256**: \`${BUNDLE_SHA}\`
-          - **source_repo**: \`https://github.com/${GITHUB_REPOSITORY}\`
-          - **source_ref**: \`${TAG}\`
-          EOF
-
-          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" "${BUNDLE}" "${SUB}" "${SUM}" "${SHAS}" --repo "${GITHUB_REPOSITORY}" --clobber
-            gh release edit "${TAG}" --repo "${GITHUB_REPOSITORY}" --notes-file /tmp/release_notes.md
-          else
-            gh release create "${TAG}" "${BUNDLE}" "${SUB}" "${SUM}" "${SHAS}" \
-              --repo "${GITHUB_REPOSITORY}" \
-              --target "${GITHUB_SHA}" \
-              --title "[${PROJECT_ID}] MPW Submission Bundle (${TAG})" \
-              --notes-file /tmp/release_notes.md
-          fi
