@@ -43,9 +43,12 @@
 - すべての外部入力信号（`clk`, `rst`, `test` および双方向バス `D[3:0]` の入力経路の計 **7 本**）は、パッドから内部ロジックへ接続する初段に必ずシュミットトリガ入力バッファ **`tr1um_os_sc_11t__BUFTH`** を 1 段経由させる。
 - 論理合成時に `BUFTH` が最適化除去されないよう、明示的インスタンス（`(* keep *)`）としてネットリストに保持する。
 
-### 2.5 クロックツリー合成 (CTS)
-- `clk`（`P1`）は初段 `u_bufth_clk`（`tr1um_os_sc_11t__BUFTH`）で波形整形した後、**バランス型クロックツリー（CTS：ルート `BUF_X2` → 各標準セル行ローカル `BUF_X2` バッファ群）** により全フリップフロップへ分配し、クロックスキューおよび遷移時間（slew）を低減する。
-- `SRAM128.CE` は `clk` ルートからグリッチフリーな負論理ゲート（`CE = (~clk_root) & sram_en`）で駆動し、クロックツリー遅延を利用して `CE↓` 後の `DIN`/`WR` ホールド余裕（`>= 3.0 ns`）と `CE↑ → DO` セットアップ余裕を両立させる。
+### 2.5 クロックツリー合成 (CTS) とクロックスキュー最適化
+- `clk`（`P1`）は初段 `u_bufth_clk`（`tr1um_os_sc_11t__BUFTH`）で波形整形した後、以下の 3 系統で分配する：
+  1. **I/O 出力 FF 専用 3 分岐高速 CTS**（`u_clk_io_w` / `u_clk_io_e` / `u_clk_io_ns`, 各 `FO=4`）を `clk_buf` から直接駆動し、`t_pd` を `20.8〜23.6 ns` に短縮する。
+  2. **コア行別バランス型 CTS**（`u_clk_root` → 空間クラスタ別 `BUF_X2` リーフ群）で全内部 FF を低スキュー駆動する。
+  3. **Useful Clock Skew（`2 × BUF_X2`）** により `SRAM128.DO[3:0]` 捕捉 FF（`u_ff_sram_lat0..3`）のクロックを意図的に遅延させ、半サイクル `SRAM128` リード窓を拡大する。
+- `SRAM128.CE` は `u_clk_root` を迂回し、`clk_buf → u_clk_inv_ce (INV_X2) → u_sram_ce_nand → u_sram_ce_drv (INV_X2)` の最短グリッチフリー経路で駆動することで、`CE↑` 立ち上がりを早めつつ `CE↓` 後のホールド余裕を両立させる。
 
 ---
 
@@ -77,11 +80,25 @@ All signal pads use `OSS_ESD_5V_DIO` inside **`OSS_FRAME_GIO`** (`P8 = VSS`, `P1
 
 ---
 
-## 4. Physical & PPA Targets (TR-1um)
+## 4. Physical & PPA Targets & Verified Sign-Off Results (TR-1um — Hyper-4004 v2.4e)
 
-| Metric | Target |
-| :--- | :--- |
-| Clock Period / Frequency | TBD (default `<= 100.0 ns` / `>= 10.0 MHz`) |
-| OpenROAD / KLayout DRC | `0` violations |
-| KLayout LVS (Strict Ports) | `Match` |
-| MDP / IP62 Mask DRC | `0` violations |
+### 4.1 マイクロアーキテクチャ高速化施策 (Hyper-4004)
+- **2+2-bit パイプライン ALU (`X2 → X3`)**: `ADD`/`SUB`/`ADM`/`SBM`/`IAC`/`DAC`/`DAA` の 4-bit フルキャリー伝播を `X2`（下位 2 bit + 中間キャリーレジスタ）と `X3`（上位 2 bit）の 2 サイクルに分割し、最悪キャリー伝播パス（`9 + 7`）の論理段数を半減。
+- **レジスタ駆動 `SRAM128.DIN[3:0]`**: 純 `DFFRB`（`u_ff_sram_din0..3`）による直結駆動で半サイクル SRAM 書込セットアップ経路を撤廃。
+- **先行デコード制御レジスタ群**: 起動完了 1 サイクル先行レジスタ `init_last_q` および M2/X3 先行デコードレジスタ（`is_src_q`, `is_io_wr_q`, `is_fin_c1_q`, `fin_cyc_q`）により、早期クロック駆動の `u_ff_dout0..3` / `u_ff_doe` への組合せ段数を最小化。
+- **高ファンアウト 2 並列バッファ分割 & 低温度 SA 配置**: `phase[1:0]`, `opr[2:0]`, `acc[0]` の高負荷ネットを 2 並列 `BUF_X2` 分割（最大 `FO = 14`）、`SRAM128` 最適 `top_center (334.8, 1605.0) µm` 配置＋低温度 SA 最適化で総配線長 `408,290 µm`（`TR-1um_C4004` の `409,187 µm` より短縮）を達成。
+
+### 4.2 サインオフ・PPA・`ngspice` 実測結果
+
+| Metric | Target | Verified Result (Hyper-4004) |
+| :--- | :--- | :--- |
+| **Test 4 (`9+7` 最悪キャリー) Extracted Fmax (`ngspice`)** | `> 22.50 MHz` (`TR-1um_C4004`) | **`28.00 MHz`** (`+24.4%`, FAIL @ `28.5 MHz`) |
+| **All88 (厳密 88 状態全バス) Extracted Fmax (`ngspice`)** | `> 26.00 MHz` (同一デッキ `TR-1um_C4004`) | **`28.50 MHz`** (`0 errs`, FAIL @ `28.6 MHz`) |
+| **Wire-C (`49.0 pF`, `0.12 fF/µm`) Fmax (`ngspice`)** | `> 12.20 MHz` (v1) | **`26.00 MHz`** (Test 4) / **`27.00 MHz`** (All88) |
+| **OpenSTA (`0.12 fF/µm` 配線 RC 込み @ 25 MHz)** | `WNS >= 0.0 ns` | **`WNS = 0.000 ns`** (`+4.998 ns` slack → `28.57 MHz`) |
+| **出力遅延 `t_pd` (`d_oe` / `sync` / `cm_rom` / `D[0]`)** | `<= 24.0 ns` | **`20.79 / 22.16 / 22.19 / 23.62 ns`** (`28.5 MHz`) |
+| **消費電力 (`VDD = 5.0 V`, `CL = 1.0 pF × 14`)** | — | **`19.86 mW`** (`10 MHz`) / **`55.80 mW`** (`28.0 MHz`) / **`58.49 mW`** (`28.5 MHz`) |
+| **標準セル / FF / MOS フィンガー数** | `FILL1 = 0` | `652` cells (`81` FFs) + `1 SRAM128` / `7,878` MOS / `FILL3=8, FILL2=89, FILL1=0` |
+| **総配線長 / ビア数 (`OpenROAD DRT`)** | `0` OpenROAD DRC | **`408,290 µm`** / `2,932` vias / `0` DRC |
+| **機能検証 (`tb_top.v` & 全 46 命令 `tb_c4004.v`)** | 全件 PASS | **PASS**（RTL・ポスト CTS ゲートレベルとも全 21 命令グループ・16 チェック通過、SPICE Test 1〜3 PASS） |
+| **MPW 5 項目サインオフ (`flow/run_all.sh`)** | 全ゲート PASS | **PASS**（Precheck `FILL1=0`, KLayout DRC `0`, LVS `Match`, IP62 Mask DRC `0`） |

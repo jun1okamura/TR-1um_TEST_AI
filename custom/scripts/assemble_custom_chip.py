@@ -263,21 +263,25 @@ def build_core_gds(
     add_box(core_cell, li_m2, 1500000 - 6000, 1840000, 1500000 + 6000, 1843400)  # HIZ -> VSS
 
     # South pads: P7=rst (IN), P9=d_oe (OUT), P10=test (IN)
-    # P7 (IN): PAD=390, OUT=300, HIZ=340
+    # Jog on M1 inside y=0..6um and drop V1 directly at core pin X (391.5, 1098.9, 1449.9) -> straight M2!
+    # P7 (IN): PAD=390, core_pin=391.5, OUT=300, HIZ=340
     add_box(core_cell, li_m1, 390000 - 1700, -3400, 390000 + 1700, 6000)
-    add_via1(core_cell, li_m1, li_v1, li_m2, 390000, 4300)
-    add_box(core_cell, li_m2, 390000 - 1700, 2600, 390000 + 1700, 25000)
+    add_box(core_cell, li_m1, 388300, 2600, 393200, 6000)
+    add_via1(core_cell, li_m1, li_v1, li_m2, 391500, 4300)
+    add_box(core_cell, li_m2, 391500 - 1700, 2600, 391500 + 1700, 25000)
     add_box(core_cell, li_m1, 340000 - 1700, -3400, 340000 + 1700, 14000)  # HIZ -> VDD
     add_box(core_cell, li_m2, 300000 - 6000, -3400, 300000 + 6000, 0)      # OUT -> VSS
-    # P9 (OUT): PAD=1190, OUT=1100, HIZ=1140
+    # P9 (OUT): PAD=1190, OUT=1100, core_pin=1098.9, HIZ=1140
     add_box(core_cell, li_m1, 1100000 - 1700, -3400, 1100000 + 1700, 6000)
-    add_via1(core_cell, li_m1, li_v1, li_m2, 1100000, 4300)
-    add_box(core_cell, li_m2, 1100000 - 1700, 2600, 1100000 + 1700, 25000)
+    add_box(core_cell, li_m1, 1097200, 2600, 1101700, 6000)
+    add_via1(core_cell, li_m1, li_v1, li_m2, 1098900, 4300)
+    add_box(core_cell, li_m2, 1098900 - 1700, 2600, 1098900 + 1700, 25000)
     add_box(core_cell, li_m2, 1140000 - 6000, -3400, 1140000 + 6000, 0)    # HIZ -> VSS
-    # P10 (IN): PAD=1450, OUT=1540, HIZ=1500
+    # P10 (IN): PAD=1450, core_pin=1449.9, OUT=1540, HIZ=1500
     add_box(core_cell, li_m1, 1450000 - 1700, -3400, 1450000 + 1700, 6000)
-    add_via1(core_cell, li_m1, li_v1, li_m2, 1450000, 4300)
-    add_box(core_cell, li_m2, 1450000 - 1700, 2600, 1450000 + 1700, 25000)
+    add_box(core_cell, li_m1, 1448200, 2600, 1451700, 6000)
+    add_via1(core_cell, li_m1, li_v1, li_m2, 1449900, 4300)
+    add_box(core_cell, li_m2, 1449900 - 1700, 2600, 1449900 + 1700, 25000)
     add_box(core_cell, li_m1, 1500000 - 1700, -3400, 1500000 + 1700, 14000) # HIZ -> VDD
     add_box(core_cell, li_m2, 1540000 - 6000, -3400, 1540000 + 6000, 0)     # OUT -> VSS
 
@@ -289,13 +293,16 @@ def build_core_gds(
         add_via1(core_cell, li_m1, li_v1, li_m2, 7700, hc)
 
     pin_by_name = {p["name"]: p for p in meta["core_pins"]}
-    # Tap d_hiz core pin (M1) onto the shared M2 d_hiz bus via V1 at x=7.7 um
+    # Tap d_hiz core pin (M1) onto the shared M2 d_hiz bus by bridging on M2 over West M1 jogs (x=11.8..14.0)
+    # V1 at x=18.0 gives M1=[16.3..19.7] (2.3 um clear of x=14.0) and M2=[16.3..19.7] (2.9 um clear of VSS M2 x=22.6)
     p_hiz = pin_by_name["d_hiz"]
     hy = int(round(p_hiz["pin_y"] * 1000))
-    add_via1(core_cell, li_m1, li_v1, li_m2, 7700, hy)
-    add_box(core_cell, li_m1, 6000, hy - 1000, int(round(p_hiz["x2"] * 1000)), hy + 1000)
+    add_box(core_cell, li_m2, 6000, hy - 1700, 19700, hy + 1700)
+    add_via1(core_cell, li_m1, li_v1, li_m2, 18000, hy)
+    add_box(core_cell, li_m1, 16300, hy - 1000, int(round(p_hiz["x2"] * 1000)), hy + 1000)
 
-    # 2. Each West pad PAD -> d_in[bit] and OUT -> d_out[bit] via M1 jog at x=13..16.4
+    # 2. Each West pad PAD -> d_in[bit] and OUT -> d_out[bit] via M1 jog at x=11.8..14.0
+    #    (2.4 um clear of d_hiz pad V1 M1 x<=9.4 and 2.3 um clear of d_hiz tap V1 M1 x>=16.3)
     for bit in range(4):
         for kind, pname in (("BIDIR_IN", f"d_in[{bit}]"), ("BIDIR_OUT", f"d_out[{bit}]")):
             p = pin_by_name[pname]
@@ -303,9 +310,9 @@ def build_core_gds(
             py1 = int(round(p["y1"] * 1000))
             py2 = int(round(p["y2"] * 1000))
             px2 = int(round(p["x2"] * 1000))
-            add_box(core_cell, li_m1, -3400, pad_y - 1700, 16400, pad_y + 1700)
-            add_box(core_cell, li_m1, 13000, min(pad_y - 1700, py1), 16400, max(pad_y + 1700, py2))
-            add_box(core_cell, li_m1, 13000, py1, px2, py2)
+            add_box(core_cell, li_m1, -3400, pad_y - 1700, 14000, pad_y + 1700)
+            add_box(core_cell, li_m1, 11800, min(pad_y - 1700, py1), 14000, max(pad_y + 1700, py2))
+            add_box(core_cell, li_m1, 11800, py1, px2, py2)
 
     # East Output Pads P11..P14 (cm_ram[0..3]): OUT -> core pin, HIZ -> East M2 VSS ring
     east_hiz = {"P11": 340000, "P12": 700000, "P13": 1140000, "P14": 1500000}
@@ -464,7 +471,7 @@ def main() -> None:
     frame_gds = ROOT / pdk["views"]["frame_gds"]
     sram_gds = ROOT / "custom/SRAM128/SRAM128.gds"
 
-    components, pins, m1_rects, m2_rects, v1_pts = parse_routed_def_custom(def_path, m1_hw=900, m2_hw=1500)
+    components, pins, m1_rects, m2_rects, v1_pts = parse_routed_def_custom(def_path, m1_hw=1000, m2_hw=1700)
     print(f"DEF loaded: {len(components)} comps, {len(pins)} pins, {len(m1_rects)} M1, {len(m2_rects)} M2, {len(v1_pts)} V1.")
 
     lay_chip = pya.Layout()
