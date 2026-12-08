@@ -5,7 +5,7 @@
 OpenSUSI × Google AI 支援チップ設計プラットフォーム（**TR-1um MPW 2027**）向けの標準 **GitHub-to-Silicon** チップ設計リポジトリテンプレートです。
 
 - **ターゲット PDK**: 公式 OpenSUSI **TR-1um**（`1.0 µm` CMOS, 2 層メタル `M1`/`M2`, `5.0 V`, 16 ピン `OSS_FRAME_GIO`, `2500 × 2500 µm` ダイ）
-  - 上流 PDK Submodule: [`https://github.com/OpenSUSI/TR-1um`](https://github.com/OpenSUSI/TR-1um)（`dev` ブランチ、`pdk/tr1um/` にマウント済み）
+  - 上流 PDK Submodule: [`https://github.com/OpenSUSI/TR-1um`](https://github.com/OpenSUSI/TR-1um)（`v2.2701.0` / `main`、`pdk/tr1um/` にマウント済み）
   - PDK プロファイル: [`pdk/profiles/tr1um.yaml`](pdk/profiles/tr1um.yaml)（詳細は [`pdk/README.md`](pdk/README.md) を参照）
 - **対応設計モード**:
   - `design.mode: "rtl"` — デジタル RTL-to-GDSII（`iverilog` → `Yosys` → `OpenROAD` → `KLayout` 10-gate サインオフ）
@@ -28,7 +28,7 @@ TR-1um_MPW_template_2027/
 ├── pdk/                      # 公式 TR-1um PDK (Git Submodule) + アダプタプロファイル
 │   ├── README.md             # TR-1um PDK ポリシー & Git Submodule ガイド
 │   ├── profiles/             # TR-1um PDK アダプタ定義 (tr1um.yaml)
-│   └── tr1um/                # 公式 TR-1um Git Submodule (OpenSUSI/TR-1um @ dev)
+│   └── tr1um/                # 公式 TR-1um Git Submodule (OpenSUSI/TR-1um @ v2.2701.0)
 ├── rtl/
 │   └── top.v                 # 合成可能 RTL（リファレンス: 4-bit Registered ALU/Accumulator）
 ├── custom/                   # フルカスタム / アナログ GDSII & SPICE 作業領域 (design.mode: custom)
@@ -123,7 +123,7 @@ python3 scripts/package.py
    ```bash
    git clone --recurse-submodules <YOUR_REPO_URL>
    ```
-   *(公式 `OpenSUSI/TR-1um` の `dev` サブモジュールが `pdk/tr1um/` にマウントされます。)*
+   *(公式 `OpenSUSI/TR-1um` の `v2.2701.0` サブモジュールが `pdk/tr1um/` にマウントされます。)*
 
 2. **設計者側の入力ファイルを編集・配置する**:
    - [`design.yaml`](design.yaml): `project`（設計名・`github_user`）、`design.top_cell`、使用する `pdk`、PPA 目標（`targets`）の **値のみ** 更新します（スキーマキーは削除しないこと）。

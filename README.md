@@ -5,7 +5,7 @@
 Standardized **GitHub-to-Silicon** design repository template for the OpenSUSI × Google AI-Assisted Chip Design Platform (**TR-1um MPW 2027**).
 
 - **Target PDK**: Official OpenSUSI **TR-1um** (`1.0 µm` CMOS, 2-Metal `M1`/`M2`, `5.0 V`, 16-pin `OSS_FRAME_GIO`, `2500 × 2500 µm` die)
-  - Upstream PDK Submodule: [`https://github.com/OpenSUSI/TR-1um`](https://github.com/OpenSUSI/TR-1um) (`dev` branch, mounted at `pdk/tr1um/`)
+  - Upstream PDK Submodule: [`https://github.com/OpenSUSI/TR-1um`](https://github.com/OpenSUSI/TR-1um) (`v2.2701.0` / `main`, mounted at `pdk/tr1um/`)
   - PDK Profile: [`pdk/profiles/tr1um.yaml`](pdk/profiles/tr1um.yaml) (see [`pdk/README.md`](pdk/README.md))
 - **Supported Design Modes**:
   - `design.mode: "rtl"` — Digital RTL-to-GDSII (`iverilog` → `Yosys` → `OpenROAD` → `KLayout` 10-gate sign-off)
@@ -28,7 +28,7 @@ TR-1um_MPW_template_2027/
 ├── pdk/                      # Official TR-1um PDK (Git Submodule) + adapter profile
 │   ├── README.md             # TR-1um PDK policy & Git Submodule guide
 │   ├── profiles/             # TR-1um PDK adapter profile (tr1um.yaml)
-│   └── tr1um/                # Official TR-1um Git Submodule (OpenSUSI/TR-1um @ dev)
+│   └── tr1um/                # Official TR-1um Git Submodule (OpenSUSI/TR-1um @ v2.2701.0)
 ├── rtl/
 │   └── top.v                 # Synthesizable RTL (Reference: 4-bit Registered ALU/Accumulator)
 ├── custom/                   # Full-custom / analog GDSII & SPICE workspace (design.mode: custom)
@@ -121,7 +121,7 @@ python3 scripts/package.py
    ```bash
    git clone --recurse-submodules <YOUR_REPO_URL>
    ```
-   *(Mounts the official `OpenSUSI/TR-1um` `dev` submodule under `pdk/tr1um/`.)*
+   *(Mounts the official `OpenSUSI/TR-1um` `v2.2701.0` submodule under `pdk/tr1um/`.)*
 2. **Edit Designer Inputs**:
    - [`design.yaml`](design.yaml): Update `project` metadata (`name`, `github_user`), `design.top_cell`, active `pdk`, and PPA `targets` (keep all schema keys intact).
    - [`docs/design-spec.md`](docs/design-spec.md): Write your target functional specification, I/O pinout, and acceptance criteria.

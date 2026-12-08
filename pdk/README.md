@@ -4,7 +4,7 @@
 
 This template targets the official **OpenSUSI TR-1um** (`1.0 µm` 2-Metal `5.0 V` CMOS) OpenPDK mounted as a Git Submodule:
 
-- **Upstream Repository**: `https://github.com/OpenSUSI/TR-1um` (`dev` branch)
+- **Upstream Repository**: `https://github.com/OpenSUSI/TR-1um` (`v2.2701.0` / `main` branch)
 - **Adapter Profile**: [`pdk/profiles/tr1um.yaml`](profiles/tr1um.yaml) (maps upstream `libs.ref/` and `libs.tech/klayout/` views cleanly without modifying the upstream PDK repository)
 - **Single-PDK Validation**: `scripts/validate.py --stage pre` verifies that `pdk/tr1um/` is the sole mounted PDK directory under `pdk/` (excluding `profiles/`).
 
@@ -14,7 +14,7 @@ pdk/
 ├── profiles/                 # Template-managed TR-1um adapter profile & collateral
 │   ├── tr1um.yaml            # OpenSUSI TR-1um adapter profile (active)
 │   └── tr1um_collateral/     # OpenROAD/LVS helper views aligned with OpenSUSI/TR-1um
-└── tr1um/                    # Official OpenSUSI/TR-1um Git Submodule (@ dev)
+└── tr1um/                    # Official OpenSUSI/TR-1um Git Submodule (@ v2.2701.0)
 ```
 
 ---
